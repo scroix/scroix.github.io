@@ -3,8 +3,6 @@ title: "Work"
 eyebrow: "Timeline / 2012 - present"
 lede: "A decade of designing, building, and running technology for museums, live installations, and adaptive buildings, starting from broadcast TV and live music."
 wide: true
-aliases:
-  - "/education/"
 ---
 
 <section aria-label="Experience">

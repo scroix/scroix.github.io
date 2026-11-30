@@ -23,7 +23,7 @@ collaborators:
   - "Andy Perkins (ML pipeline architecture and primary pipeline engineering)"
   - "Edward Blake (Creative Director, co-author of Museum iD article)"
   - "Art Processors iOS and systems teams (capture, AR, and visionOS apps)"
-  - "Fender Katsalidas (Architecture) and Mona Curatorial / Library teams"
+  - "Fender Katsalidis (Architecture) and Mona Curatorial / Library teams"
   - "Photography: Jesse Hunniford / Mona / Art Processors"
 links:
   - label: "Phrontisterion: Making Connections and Rethinking the Library (Museum iD, Oct 2026)"
@@ -40,7 +40,7 @@ links:
 
 {{< loop src="/media/mona/mona-livebays-loop.mp4" width="960" height="634" poster="/media/mona/mona-livebays-hero.jpg" caption="Live Bays: touching a book on the 15-metre wall illuminates its neighbours and surfaces context directly on the timber shelves. Video courtesy Mona / Art Processors." >}}
 
-Phrontisterion is Mona's $100M library wing in Hobart, holding David Walsh's collection of roughly 30,000 books in an underground room without Dewey numbers or standard shelves. I was technical lead for the technology stream at Art Processors, working alongside architects Fender Katsalidas, the builder, and Mona's library staff from early design through to opening on 22 June 2026, and I still lead support for the space.
+Phrontisterion is Mona's $100M library wing in Hobart, holding David Walsh's collection of roughly 30,000 books in an underground room without Dewey numbers or standard shelves. I was technical lead for the technology stream at Art Processors, working alongside architects Fender Katsalidis, the builder, and Mona's library staff from early design through to opening on 22 June 2026, and I still lead support for the space.
 
 Because books in Phrontisterion are meant to be picked up, moved, and discovered through odd thematic links rather than strict taxonomy, the library needed a way to know which book is sitting where without sticking RFID tags into rare editions. Andy Perkins and I led the machine learning work to scale shelf-camera book identification from an initial 100-book prototype up to 25,000 books. Andy built most of the production pipeline; I set technical direction and trained the models.
 
@@ -64,6 +64,6 @@ In the main room, Live Bays turns a 15-metre wall holding more than 2,500 books 
 
 Beside the physical rare-book vitrines sits The Dial, a custom table housing 1:1 digital editions of more than 60 rare books and atlases, including Shakespeare's First Folio directly next to the original volume. Rather than a capacitive touchscreen swipe, visitors turn a weighted wheel wired to a 250,000-step rotary encoder. At that resolution, turning pages has physical inertia and micro-scrubbing feels closer to paper than a tablet.
 
-{{< pair src1="/media/mona/mona-dial.jpg" cap1="The Dial in situ next to the rare-book collection. Photo: Jesse Hunniford / Mona / Art Processors." src2="/media/mona/mona-architecture-stairs.jpg" cap2="Underground library volume designed with Fender Katsalidas. Photo: Jesse Hunniford / Mona / Art Processors." >}}
+{{< pair src1="/media/mona/mona-dial.jpg" cap1="The Dial in situ next to the rare-book collection. Photo: Jesse Hunniford / Mona / Art Processors." src2="/media/mona/mona-architecture-stairs.jpg" cap2="Underground library volume designed with Fender Katsalidis. Photo: Jesse Hunniford / Mona / Art Processors." >}}
 
 After opening, Creative Director Edward Blake and I wrote up the design and technical lessons from the build for [Museum iD](https://museum-id.com/phrontisterion-rethinking-the-library/), covering why the room avoids search bars and how the computer vision stays invisible to visitors.

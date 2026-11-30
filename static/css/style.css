@@ -292,20 +292,24 @@ code {
 	display: inline-block;
 }
 
+#education {
+	scroll-margin-top: 5rem;
+}
+
 /* ---- Home Hero ---- */
 
 .home-hero {
-	padding-top: clamp(4rem, 11vh, 7.5rem);
-	padding-bottom: clamp(3rem, 7vh, 5rem);
+	padding-top: clamp(2.5rem, 8vh, 5.5rem);
+	padding-bottom: clamp(2rem, 5vh, 3.75rem);
 }
 
 .hero-statement {
-	margin-top: 1rem;
+	margin-top: 0.85rem;
 	max-width: 22ch;
 }
 
 .hero-lead {
-	margin-top: 1.75rem;
+	margin-top: 1.25rem;
 	font-size: 1.0625rem;
 	color: var(--ink-muted);
 }
