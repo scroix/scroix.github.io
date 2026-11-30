@@ -132,9 +132,114 @@ function initField() {
   const mouse = { x: -1e4, y: -1e4 };
   addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 
+  /* Optional colour-reveal stages (e.g. About portrait): wherever the ASCII
+     metaball field washes over the element, reveal the underlying colour. */
+  const reveals = [...document.querySelectorAll('[data-ascii-reveal]')].map(stage => {
+    const img = stage.querySelector('img');
+    if (!img) return null;
+    const overlay = document.createElement('canvas');
+    overlay.className = 'portrait-color';
+    overlay.setAttribute('aria-hidden', 'true');
+    stage.appendChild(overlay);
+    const mask = document.createElement('canvas');
+    mask.width = 48;
+    mask.height = 60;
+    return {
+      stage,
+      img,
+      overlay,
+      octx: overlay.getContext('2d'),
+      mask,
+      mctx: mask.getContext('2d'),
+      mimg: mask.getContext('2d').createImageData(48, 60),
+    };
+  }).filter(Boolean);
+
+  function drawReveals(balls, fade) {
+    for (const r of reveals) {
+      const { stage, img, overlay, octx, mask, mctx, mimg } = r;
+      if (!img.complete || !img.naturalWidth) continue;
+      const rect = stage.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0 || rect.bottom < 0 || rect.top > innerHeight) continue;
+
+      const pw = Math.round(rect.width * dpr);
+      const ph = Math.round(rect.height * dpr);
+      if (overlay.width !== pw || overlay.height !== ph) {
+        overlay.width = pw;
+        overlay.height = ph;
+      }
+
+      const mw = mask.width, mh = mask.height;
+      const data = mimg.data;
+      let any = false;
+      for (let py = 0; py < mh; py++) {
+        const vy = rect.top + ((py + 0.5) / mh) * rect.height;
+        for (let px = 0; px < mw; px++) {
+          const vx = rect.left + ((px + 0.5) / mw) * rect.width;
+          let v = 0;
+          for (const [bx, by, br] of balls) {
+            const dx = vx - bx, dy = vy - by;
+            v += (br * br) / (dx * dx + dy * dy + br * br * 0.3);
+          }
+          v = clamp(v * 0.5 - 0.16, 0, 1);
+          const a = v > 0 ? Math.min(255, Math.round(Math.pow(clamp(v * 1.75, 0, 1), 0.75) * fade * 255)) : 0;
+          if (a > 0) any = true;
+          const idx = (py * mw + px) * 4;
+          data[idx] = 255;
+          data[idx + 1] = 255;
+          data[idx + 2] = 255;
+          data[idx + 3] = a;
+        }
+      }
+
+      octx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      octx.clearRect(0, 0, rect.width, rect.height);
+      if (!any) continue;
+
+      mctx.putImageData(mimg, 0, 0);
+      octx.imageSmoothingEnabled = true;
+      octx.globalCompositeOperation = 'source-over';
+      octx.drawImage(mask, 0, 0, rect.width, rect.height);
+      octx.globalCompositeOperation = 'source-in';
+
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const scale = Math.max(rect.width / iw, rect.height / ih);
+      const dw = iw * scale, dh = ih * scale;
+      const ox = (rect.width - dw) * 0.52;
+      const oy = (rect.height - dh) * 0.24;
+      octx.drawImage(img, ox, oy, dw, dh);
+      octx.globalCompositeOperation = 'source-over';
+
+      /* Draw matching ASCII glyphs in front of the photo, locked to the
+         global CELL grid so characters cross the photo edge seamlessly. */
+      octx.font = `${CELL * 0.9}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
+      octx.textBaseline = 'middle';
+      octx.textAlign = 'center';
+      const startX = Math.floor((rect.left - CELL / 2) / CELL) * CELL + CELL / 2;
+      const startY = Math.floor((rect.top - CELL / 2) / CELL) * CELL + CELL / 2;
+      for (let vy = startY; vy <= rect.bottom + CELL; vy += CELL) {
+        const ly = vy - rect.top;
+        for (let vx = startX; vx <= rect.right + CELL; vx += CELL) {
+          let v = 0;
+          for (const [bx, by, br] of balls) {
+            const dx = vx - bx, dy = vy - by;
+            v += (br * br) / (dx * dx + dy * dy + br * br * 0.3);
+          }
+          v = clamp(v * 0.5 - 0.2, 0, 1);
+          const idx = Math.min(CHARS.length - 1, (v * CHARS.length) | 0);
+          if (idx === 0) continue;
+          octx.fillStyle = v > 0.78
+            ? `rgba(210, 28, 28, ${(0.28 + v * 0.42) * fade})`
+            : `rgba(255, 255, 255, ${(0.12 + v * 0.26) * fade})`;
+          octx.fillText(CHARS[idx], vx - rect.left, ly);
+        }
+      }
+    }
+  }
+
   let mouseWeight = 0;
 
-  function draw(t, dt) {
+  function draw(t, dt, fade = 1) {
     const w = innerWidth, h = innerHeight;
     ctx.clearRect(0, 0, w, h);
     ctx.font = `${CELL * 0.9}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
@@ -168,11 +273,13 @@ function initField() {
         ctx.fillText(CHARS[idx], x, y);
       }
     }
+
+    if (reveals.length) drawReveals(balls, fade);
   }
 
   size();
-  addEventListener('resize', () => { size(); if (REDUCED) draw(2.5, 0); });
-  if (REDUCED) { draw(2.5, 0); return; }
+  addEventListener('resize', () => { size(); if (REDUCED) draw(2.5, 0, 1); });
+  if (REDUCED) { draw(2.5, 0, 1); return; }
 
   const t0 = performance.now();
   let last = t0;
@@ -182,7 +289,7 @@ function initField() {
     const fade = clamp(1 - scrollY / (innerHeight * 0.85), 0, 1);
     cv.style.opacity = fade.toFixed(2);
     if (document.hidden || fade === 0) return;
-    draw((now - t0) / 1000, dt);
+    draw((now - t0) / 1000, dt, fade);
   })(t0);
 }
 
