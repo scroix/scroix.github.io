@@ -1,4 +1,4 @@
-/* motion.js: living bear, scroll reveals, homepage ascii field,
+/* motion.js: living cat, scroll reveals, homepage ascii field,
    card loop crossfades, and inline loop controls.
    Animates transform and opacity only; honours prefers-reduced-motion. */
 (() => {
@@ -8,93 +8,32 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COARSE = matchMedia('(hover: none), (pointer: coarse)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-class Spring {
-  constructor(k, c, x) { this.k = k; this.c = c; this.x = x; this.v = 0; this.target = x; }
-  step(dt) {
-    dt = Math.min(dt, 0.032);
-    this.v += (-this.k * (this.x - this.target) - this.c * this.v) * dt;
-    this.x += this.v * dt;
-    return this.x;
-  }
-}
+/* ---- 1. The cat ---------------------------------------------------- */
+function initCat() {
+  const cat = document.querySelector('header .cat');
+  if (!cat || REDUCED) return;
+  const eyes = cat.querySelector('.cat-eyes');
 
-/* ---- 1. The living bear --------------------------------------------- */
-function initBear() {
-  const el = document.querySelector('header .bear');
-  if (!el || !el.textContent.includes('ᴥ')) return;
+  (function blink() {
+    setTimeout(() => {
+      cat.classList.add('is-blinking');
+      setTimeout(() => cat.classList.remove('is-blinking'), 130);
+      blink();
+    }, 2400 + Math.random() * 4200);
+  })();
 
-  const glyphs = [...el.textContent.trim()];
-  el.textContent = '';
-  const eyes = [];
-  for (const g of glyphs) {
-    const s = document.createElement('span');
-    s.className = 'bear-glyph';
-    s.textContent = g;
-    if (g === '•') { s.classList.add('bear-eye'); eyes.push(s); }
-    el.appendChild(s);
-  }
-  if (!eyes.length) return;
-  eyes.forEach(e => e.style.width = e.getBoundingClientRect().width + 'px');
-
-  const squint = { dy: 0, s: 1 };
-  {
-    const cs = getComputedStyle(eyes[0]);
-    const m = document.createElement('canvas').getContext('2d');
-    m.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const dot = m.measureText('•');
-    const arc = m.measureText('ᵔ');
-    if ('actualBoundingBoxAscent' in dot && arc.width > 0) {
-      const mid = t => (t.actualBoundingBoxAscent - t.actualBoundingBoxDescent) / 2;
-      squint.dy = mid(arc) - mid(dot);
-      squint.s = clamp(dot.width * 1.2 / arc.width, 0.7, 1.5);
-    }
-  }
-
-  let blinking = false;
-  if (!REDUCED) {
-    (function blink() {
-      setTimeout(() => {
-        blinking = true;
-        setTimeout(() => { blinking = false; }, 130);
-        blink();
-      }, 2400 + Math.random() * 4200);
-    })();
-  }
-
-  let hovered = false;
-  const home = el.closest('a') || el;
-  home.addEventListener('pointerenter', () => { hovered = true; eyes.forEach(e => e.textContent = 'ᵔ'); });
-  home.addEventListener('pointerleave', () => { hovered = false; eyes.forEach(e => e.textContent = '•'); });
-
-  const sx = new Spring(120, 16, 0);
-  const sy = new Spring(120, 16, 0);
-  const cursor = { x: innerWidth / 2, y: 0 };
-  addEventListener('pointermove', e => { cursor.x = e.clientX; cursor.y = e.clientY; });
-
-  let last = performance.now();
-  (function frame(now) {
-    requestAnimationFrame(frame);
-    const dt = (now - last) / 1000; last = now;
-    if (!REDUCED) {
-      if (hovered) {
-        sx.target = 0;
-        sy.target = 0;
-      } else {
-        const r = el.getBoundingClientRect();
-        const fs = parseFloat(getComputedStyle(el).fontSize);
-        const max = clamp(fs * 0.09, 1, 3);
-        const dx = cursor.x - (r.left + r.width / 2);
-        const dy = cursor.y - (r.top + r.height / 2);
-        const d = Math.hypot(dx, dy) || 1;
-        sx.target = (dx / d) * max * Math.min(1, d / 60);
-        sy.target = (dy / d) * max * Math.min(1, d / 60);
-      }
-      sx.step(dt); sy.step(dt);
-    }
-    const t = `translate(${sx.x.toFixed(2)}px, ${sy.x.toFixed(2)}px) scaleY(${blinking && !hovered ? 0.12 : 1})`
-      + (hovered ? ` translateY(${squint.dy.toFixed(2)}px) scale(${squint.s.toFixed(3)})` : '');
-    for (const e of eyes) if (e.style.transform !== t) e.style.transform = t;
-  })(last);
+  let look = '';
+  addEventListener('pointermove', e => {
+    const r = cat.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    const d = Math.hypot(dx, dy);
+    const next = d < 28 ? '' : `translate(${Math.round(dx / d)} ${Math.round(dy / d)})`;
+    if (next === look) return;
+    look = next;
+    if (next) eyes.setAttribute('transform', next);
+    else eyes.removeAttribute('transform');
+  }, { passive: true });
 }
 
 /* ---- 2. Scroll reveals ---------------------------------------------- */
@@ -369,7 +308,7 @@ function initMediaControls() {
   });
 }
 
-initBear();
+initCat();
 initReveals();
 initField();
 initCardLoops();

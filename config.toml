@@ -5,7 +5,6 @@ enableEmoji = false
 disableKinds = ["taxonomy", "term"]
 
 [params]
-    logo = "ʕ•ᴥ•ʔ"
     description = "Software engineer and creative technologist designing, building, and running technology for museums, installations, and the built environment."
     image = "/media/mona/mona-livebays-hero.jpg"
     github = "https://github.com/scroix"
