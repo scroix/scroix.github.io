@@ -24,7 +24,7 @@ collaborators:
   - "National Museum of Australia curatorial and exhibition teams"
 ---
 
-{{< loop src="/media/nma-gsl/gsl-interactives-loop.mp4" poster="/media/nma-gsl/gsl-platypus-hero.jpg" caption="Gallery interactives running across the Great Southern Land permanent exhibition in Canberra." >}}
+{{< loop src="/media/nma-gsl/gsl-interactives-loop.mp4" width="1280" height="720" poster="/media/nma-gsl/gsl-platypus-hero.jpg" caption="Gallery interactives running across the Great Southern Land permanent exhibition in Canberra." >}}
 
 *Great Southern Land* was the National Museum of Australia's largest permanent gallery redevelopment since the museum opened in 2001. At Art Processors, I served as technical lead across six bespoke gallery interactives and stayed on through ongoing post-opening support.
 

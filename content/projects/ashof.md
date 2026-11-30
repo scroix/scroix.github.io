@@ -22,10 +22,10 @@ collaborators:
   - "Photography: Steve Back (Art Processors)"
 links:
   - label: "Australian Stockman's Hall of Fame project page (Art Processors)"
-    url: "https://www.artprocessors.net/projects/australian-stockmans-hall-of-fame"
+    url: "https://artprocessors.net/projects/australian-stockmans-hall-fame-redevelopment"
 ---
 
-{{< loop src="/media/ashof/ashof-kelpie-follow-loop.mp4" poster="/media/ashof/ashof-welcome-wall-hero.jpg" caption="Kinect depth tracking on the Welcome Wall: animated kelpies spot a visitor and trot alongside them down the hall." >}}
+{{< loop src="/media/ashof/ashof-kelpie-follow-loop.mp4" width="734" height="410" poster="/media/ashof/ashof-welcome-wall-hero.jpg" caption="Kinect depth tracking on the Welcome Wall: animated kelpies spot a visitor and trot alongside them down the hall." >}}
 
 The $15M redevelopment of the Australian Stockman's Hall of Fame in Longreach, central-west Queensland, was the project that first brought me to Art Processors as a contractor before I joined full time. I stepped into systems integration, architected the site's Nodel show-control fleet (`nodel-ashof`), built the Kinect tracking for the *Welcome Wall*, and led post-opening technical support.
 

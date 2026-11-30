@@ -4,7 +4,7 @@ org: "Museums of History NSW"
 location: "Museum of Sydney"
 period: "2023"
 role: "Technical Lead and Systems Developer"
-summary: "Gesture-driven conducting room built with TouchDesigner, Kinect, Ableton Live, and 7800px curved projection for Sydney Opera House at 50."
+summary: "Gesture-driven conducting room at the Museum of Sydney, built with TouchDesigner, Kinect, Ableton Live, and 7800px curved projection for the Sydney Opera House's 50th anniversary."
 featured: true
 weight: 2
 hero_image: "/media/maestro/maestro-conducting-hero.jpg"
@@ -26,7 +26,7 @@ links:
     url: "https://artprocessors.net/projects/peoples-house-sydney-opera-house-50"
 ---
 
-{{< loop src="/media/maestro/maestro-conducting-loop.mp4" poster="/media/maestro/maestro-conducting-hero.jpg" caption="Visitors conducting layered orchestral stems and real-time particle ribbons across the curved wall." >}}
+{{< loop src="/media/maestro/maestro-conducting-loop.mp4" width="1280" height="720" poster="/media/maestro/maestro-conducting-hero.jpg" caption="Visitors conducting layered orchestral stems and real-time particle ribbons across the curved wall." >}}
 
 Maestro was the centrepiece interactive inside *The People's House: Sydney Opera House at 50* at the Museum of Sydney, which opened in June 2023. The brief sounded simple: let a room full of strangers conduct a piece of music together without tutorials, floor decals, or wearables, and make it feel rewarding whether one person walks in or twelve kids wave their arms at once.
 
@@ -41,7 +41,7 @@ Gesture rooms fail quickly when every visitor has equal control over tempo and m
 
 Inside TouchDesigner, I wrote a custom `maestro_tdableton_bridge.tox` component that converts smoothed skeletal velocity, hand height, and dwell state into continuous OSC control streams for Ableton Live. Keeping musical quantisation inside Ableton meant rapid arm movements felt immediate while still landing on the beat.
 
-{{< pair src1="/media/maestro/maestro-bts-julien-desk.jpg" cap1="Commissioning TouchDesigner and Ableton Live on site at the Museum of Sydney. Photo: Declan May." src2="/media/maestro/maestro-bts-projection-grid.jpg" cap2="7800x1920 curved projection warp and blend alignment in MadMapper. Photo: Declan May." >}}
+{{< figure src="/media/maestro/maestro-bts-projection-grid.jpg" caption="7800x1920 curved projection warp and blend alignment in MadMapper. Photo: Declan May." >}}
 
 ## Warping 7800 pixels onto a curve
 

@@ -45,6 +45,8 @@ Across the room, *Security Desk* let visitors play night watchman over miniature
 
 Each button wired into two Advantech `ADAM-6066` Modbus I/O modules feeding Nodel. Pressing a button coordinated four Intel NUCs driving three 22-inch LG console monitors and a Panasonic overhead projector. Because the console monitors and main projection needed to stay frame-consistent across clips, I wrote a custom Python VLC wrapper (`complex_vlc_player.py`) that polled playback timecode and triggered synchronised transitions across all four machines through Nodel.
 
+{{< figure src="/media/museums-victoria/mv-mm-security-desk-commissioning.jpg" caption="Commissioning the Security Desk button wiring and console playback on the gallery floor." compact="true" >}}
+
 ## Gallery-wide integration
 
 Alongside the custom builds, I produced isometric signal-flow diagrams and gallery manuals for every interactive in the room, covering exhibits like *Pendle Hall* and the gallery's 16-speaker Max/MSP and Dante soundscape, so venue technicians could trace any cable or node fault straight from a single drawing.

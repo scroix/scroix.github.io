@@ -1,0 +1,9 @@
+{{- /* Returns width/height attributes for an image under static/, so the browser reserves its space before it loads. */ -}}
+{{- $attrs := "" -}}
+{{- $path := printf "static%s" . -}}
+{{- if fileExists $path -}}
+	{{- with imageConfig $path -}}
+		{{- $attrs = printf `width="%d" height="%d"` .Width .Height -}}
+	{{- end -}}
+{{- end -}}
+{{- return $attrs -}}

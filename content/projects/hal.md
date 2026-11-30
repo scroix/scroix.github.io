@@ -15,7 +15,7 @@ stack:
   - "Raspberry Pi"
   - "Modbus (Advantech ADAM)"
   - "Flask"
-  - "InfluxDB / FluxQL"
+  - "InfluxDB / Flux"
   - "Grafana"
   - "ASHRAE-55"
 collaborators:
@@ -48,6 +48,6 @@ Twelve-plus environmental sensors across the house and site feed live temperatur
 
 ## Built to last
 
-Every sensor stream logs into InfluxDB with FluxQL queries and Grafana dashboards so we could inspect how the house actually behaved across Melbourne heatwaves and winter cold snaps instead of guessing from simulations.
+Every sensor stream logs into InfluxDB with Flux queries and Grafana dashboards so we could inspect how the house actually behaved across Melbourne heatwaves and winter cold snaps instead of guessing from simulations.
 
 HAL later raised $850,000 in commercial funding to bring adaptive climate control into larger commercial buildings, and the original Featherston House installation is still running in 2026, when I jumped back in with Julian to maintain and extend the Ivanhoe system.

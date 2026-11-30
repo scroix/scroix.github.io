@@ -22,7 +22,7 @@ collaborators:
   - "Photography: Museums Victoria and Ben Healley"
 links:
   - label: "Beyond Perception: Seeing the Unseen (Arup case study)"
-    url: "https://www.arup.com/projects/beyond-perception-seeing-the-unseen"
+    url: "https://web.archive.org/web/20240518155049/https://www.arup.com/projects/beyond-perception-seeing-the-unseen"
   - label: "Exhibition walkthrough video (YouTube)"
     url: "https://www.youtube.com/watch?v=UIuquCXOj9s"
   - label: "spatial_audio_server (GitHub, Museums Victoria)"

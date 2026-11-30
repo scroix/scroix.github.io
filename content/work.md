@@ -10,10 +10,10 @@ aliases:
 <section aria-label="Experience">
 
 <div class="timeline-entry">
-	<div class="timeline-period">Oct 2021 - present</div>
+	<div class="timeline-period">Nov 2020 - present</div>
 	<div class="timeline-body">
 		<h3>Art Processors</h3>
-		<p class="timeline-role">Lead Creative Technologist (Creative Technologist from Nov 2020)</p>
+		<p class="timeline-role">Lead Creative Technologist from Oct 2021 (Creative Technologist from Nov 2020)</p>
 		<p>Manage a technical team of four and run AP Lab, the studio's internal prototyping lab. Technical lead for the technology stream of Mona's $100M library wing, <a href="/projects/phrontisterion/">Phrontisterion</a> (2023 - 2026), where I co-led the computer vision pipeline scaling shelf-camera book ID to 25,000 books and still lead support.</p>
 		<p>Previously led technical delivery across <a href="/projects/maestro/">Maestro</a> (Museum of Sydney, 2023), <a href="/projects/pentridge/">Pentridge Prison Tours</a> (2023 Good Design Best in Class and VPDA Winner), <a href="/projects/great-southern-land/">Great Southern Land</a> (NMA, 2022), <a href="/projects/decoded/">Decoded</a> (NMA and ASD, 2023 MUSE Winner), and the <a href="/projects/ashof/">Australian Stockman's Hall of Fame</a> (Longreach, 2021).</p>
 	</div>

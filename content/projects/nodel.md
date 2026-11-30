@@ -7,8 +7,8 @@ role: "Rollout Lead, Recipe Author, and Core Maintainer"
 summary: "Open-source distributed museum control system rolled out across 427 exhibits at Museums Victoria and used by institutions reaching 10M+ visitors a year."
 featured: true
 weight: 3
-hero_image: "/media/nodel/nodel-signal-propagation.jpg"
-hero_alt: "Nodel signal propagation interface showing distributed node events and actions"
+hero_image: "/media/nodel/nodel-exhibit-node-ui.jpg"
+hero_alt: "Nodel web interface for an exhibit node, listing its actions, signals, and recent activity"
 stack:
   - "Java"
   - "Jython / Python"
@@ -31,7 +31,7 @@ links:
     url: "https://github.com/scroix/nodel-skills"
 ---
 
-{{< figure src="/media/nodel/nodel-quick-start.gif" caption="Nodel's browser-based UI binding actions and events across decentralised gallery nodes." >}}
+{{< loop src="/media/nodel/nodel-quick-start-loop.mp4" width="600" height="360" poster="/media/nodel/nodel-quick-start-poster.jpg" caption="Nodel's browser-based UI binding actions and events across decentralised gallery nodes." >}}
 
 Nodel is an open-source distributed control system created at Museums Victoria for running digital exhibits reliably without proprietary AV control hardware or single points of failure. Every piece of equipment (a projector, a Windows exhibit PC, a BrightSign player, a lighting dimmer, a gallery master switch) runs as a small Python-scripted node inside a Java host and communicates over JSON/REST with zero-config multicast discovery.
 

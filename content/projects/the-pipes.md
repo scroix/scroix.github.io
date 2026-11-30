@@ -33,6 +33,6 @@ Working with REELIZE.STUDIO between July 2019 and March 2020, I built Unity cont
 
 Animating across twenty-eight tall vertical columns arranged in scattered groves is awkward to judge on a flat 2D timeline. Inside Unity, I built custom C# authoring scripts and interactive UI controls (sliders, trigger gates, and parameter panels) for driving timed rotations, transforms, and vertical position modulation across grouped objects in 3D space.
 
-{{< loop src="/media/the-pipes/the-pipes-unity-tools-loop.mp4" poster="/media/the-pipes/the-pipes-unity-tools-poster.jpg" caption="Unity C# prototype driving gate-triggered vertical modulation and timed rotations across grouped spatial emitters." >}}
+{{< loop src="/media/the-pipes/the-pipes-unity-tools-loop.mp4" width="1280" height="694" poster="/media/the-pipes/the-pipes-unity-tools-poster.jpg" caption="Unity C# prototype driving gate-triggered vertical modulation and timed rotations across grouped spatial emitters." >}}
 
 Giving content creators direct sliders and reusable spatial triggers inside Unity let them iterate on pacing, overlap, and volumetric movement across the groves without rewriting shader or transform code for every sequence.

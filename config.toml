@@ -7,11 +7,10 @@ disableKinds = ["taxonomy", "term"]
 [params]
     logo = "ʕ•ᴥ•ʔ"
     description = "Software engineer and creative technologist designing, building, and running technology for museums, installations, and the built environment."
-    image = "https://scroix.github.io/media/mona/mona-livebays-hero.jpg"
+    image = "/media/mona/mona-livebays-hero.jpg"
     github = "https://github.com/scroix"
     gitlab = "https://gitlab.com/scroix"
     linkedin = "https://www.linkedin.com/in/julien-de-sainte-croix-45660a234"
-    email = "julien.dsc@gmail.com"
 
 [markup.goldmark.renderer]
     unsafe = true

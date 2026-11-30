@@ -24,9 +24,9 @@ collaborators:
   - "National Museum of Australia and Australian Signals Directorate"
 links:
   - label: "Decoded project page (Art Processors)"
-    url: "https://www.artprocessors.net/projects/national-museum-australia-decoded"
+    url: "https://artprocessors.net/projects/decoded-75-years-australian-signals-directorate"
   - label: "Revealing secrets behind the ASD (Art Processors article)"
-    url: "https://www.artprocessors.net/articles/revealing-secrets-behind-australian-signals-directorate"
+    url: "https://web.archive.org/web/20240521040115/https://www.artprocessors.net/articles/revealing-secrets-behind-australian-signals-directorate"
   - label: "Exhibition film (Vimeo)"
     url: "https://vimeo.com/733812969"
   - label: "Multiplayer cyber mission walkthrough (Vimeo)"

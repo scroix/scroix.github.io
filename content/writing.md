@@ -8,7 +8,7 @@ wide: true
 ## Writing and workshops
 
 <ul class="plain-list">
-	<li><a href="https://museum-id.com/phrontisterion-rethinking-the-library/">Phrontisterion: Rethinking the Library (co-authored with Edward Blake)</a> <span class="meta-inline">Museum iD, Oct 2026</span></li>
+	<li><a href="https://museum-id.com/phrontisterion-rethinking-the-library/">Phrontisterion: Making Connections and Rethinking the Library (co-authored with Edward Blake)</a> <span class="meta-inline">Museum iD, Oct 2026</span></li>
 	<li><a href="https://mw17.mwconf.org/proposal/hands-on-with-nodel-decentralised-and-open-source-multimedia-control-for-museums-and-galleries/index.html">Hands on with Nodel: Decentralised and open-source multimedia control</a> <span class="meta-inline">Museums and the Web (Cleveland), 2017</span></li>
 </ul>
 
@@ -51,6 +51,6 @@ wide: true
 
 <ul class="plain-list">
 	<li><a href="https://artprocessors.net/projects/peoples-house-sydney-opera-house-50">The People's House: Sydney Opera House at 50</a> <span class="meta-inline">Art Processors, 2023</span></li>
-	<li><a href="https://www.artprocessors.net/articles/revealing-secrets-behind-australian-signals-directorate">Revealing secrets behind the Australian Signals Directorate</a> <span class="meta-inline">Art Processors, 2022</span></li>
-	<li><a href="https://www.arup.com/projects/beyond-perception-seeing-the-unseen">Beyond Perception: Seeing the Unseen (81-channel soundscape)</a> <span class="meta-inline">Arup, 2018</span></li>
+	<li><a href="https://web.archive.org/web/20240521040115/https://www.artprocessors.net/articles/revealing-secrets-behind-australian-signals-directorate">Revealing secrets behind the Australian Signals Directorate</a> <span class="meta-inline">Art Processors, 2022</span></li>
+	<li><a href="https://web.archive.org/web/20240518155049/https://www.arup.com/projects/beyond-perception-seeing-the-unseen">Beyond Perception: Seeing the Unseen (81-channel soundscape)</a> <span class="meta-inline">Arup, 2018</span></li>
 </ul>

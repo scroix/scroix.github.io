@@ -839,17 +839,35 @@ code {
 
 /* ---- About Page Layout ---- */
 
-.about-media {
+.about-layout {
 	display: grid;
-	grid-template-columns: 1fr 1.5fr;
-	gap: clamp(1.25rem, 3vw, 2rem);
-	margin: 0 0 2.75rem 0;
-	max-width: 960px;
+	grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+	gap: clamp(2rem, 5vw, 4.5rem);
 	align-items: start;
 }
 
-.about-media .media-block {
+.about-aside {
+	position: sticky;
+	top: 5.5rem;
+	border-top: 1px solid var(--rule);
+	padding-top: 1.5rem;
+}
+
+.about-portrait {
 	margin: 0;
+}
+
+.about-portrait img {
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: 52% 24%;
+	filter: grayscale(100%) contrast(1.06) brightness(1.03);
+	transition: filter 0.45s var(--ease-out);
+}
+
+.about-portrait:hover img {
+	filter: none;
 }
 
 .qa-block {
@@ -926,8 +944,13 @@ code {
 	}
 	.index-columns,
 	.credits-grid,
-	.about-media {
+	.about-layout {
 		grid-template-columns: 1fr;
+	}
+	.about-aside {
+		order: -1;
+		position: static;
+		max-width: 360px;
 	}
 	.timeline-entry {
 		grid-template-columns: 1fr;

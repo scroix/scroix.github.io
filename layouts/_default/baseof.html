@@ -4,12 +4,12 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} / {{ .Site.Title }}{{ end }}</title>
-	{{- $description := or .Description .Site.Params.description }}
+	{{- $description := or .Description .Params.summary .Params.lede .Site.Params.description }}
 	<meta name="description" content="{{ $description }}">
 	<link rel="icon" href="/img/favicon.ico">
 	<meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} / {{ .Site.Title }}{{ end }}">
 	<meta property="og:description" content="{{ $description }}">
-	{{- $ogImage := .Site.Params.image }}
+	{{- $ogImage := absURL .Site.Params.image }}
 	{{- with .Params.hero_image }}{{ $ogImage = absURL . }}{{ end }}
 	<meta property="og:image" content="{{ $ogImage }}">
 	<meta property="og:url" content="{{ .Permalink }}">
@@ -49,7 +49,6 @@
 			<a href="{{ .Site.Params.github }}" rel="me">GitHub</a>
 			<a href="{{ .Site.Params.gitlab }}" rel="me">GitLab</a>
 			<a href="{{ .Site.Params.linkedin }}" rel="me">LinkedIn</a>
-			<a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
 		</nav>
 	</div>
 </footer>

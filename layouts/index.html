@@ -22,7 +22,7 @@
 		<article class="project-card{{ if eq (mod $idx 2) 1 }} project-card--offset{{ end }}" data-reveal>
 			<a class="project-card-link" href="{{ $p.RelPermalink }}">
 				<div class="card-media{{ with $p.Params.hero_loop }} has-loop{{ end }}">
-					<img src="{{ $p.Params.hero_image }}" alt="{{ $p.Params.hero_alt | default $p.Title }}" loading="{{ if lt $idx 2 }}eager{{ else }}lazy{{ end }}" decoding="async">
+					<img src="{{ $p.Params.hero_image }}" {{ partial "dims.html" $p.Params.hero_image | safeHTMLAttr }} alt="{{ $p.Params.hero_alt | default $p.Title }}" loading="{{ if lt $idx 2 }}eager{{ else }}lazy{{ end }}" decoding="async">
 					{{- with $p.Params.hero_loop }}
 					<video class="card-loop" muted loop playsinline preload="none" data-src="{{ . }}" aria-hidden="true"></video>
 					{{- end }}
@@ -59,7 +59,7 @@
 		<div class="index-col">
 			<h2 class="section-kicker">Writing, talks, and press</h2>
 			<ul class="plain-list">
-				<li><a href="https://museum-id.com/phrontisterion-rethinking-the-library/">Phrontisterion: Rethinking the Library</a> <span class="meta-inline">Museum iD, 2026</span></li>
+				<li><a href="https://museum-id.com/phrontisterion-rethinking-the-library/">Phrontisterion: Making Connections and Rethinking the Library</a> <span class="meta-inline">Museum iD, 2026</span></li>
 				<li><a href="https://www.theguardian.com/artanddesign/2026/jun/22/phrontisteriona-mona-hobart-david-walsh-library-book-collection-shakespeare-bowie">Inside Mona's new $100m library</a> <span class="meta-inline">The Guardian, 2026</span></li>
 				<li><a href="https://www.archdaily.com/912803/featherston-studio-two-feathers">Featherston Studio / Two Feathers</a> <span class="meta-inline">ArchDaily, 2019</span></li>
 				<li><a href="https://thedesignfiles.net/2018/06/mary-featherstons-granny-flat">Update for Featherston House</a> <span class="meta-inline">The Design Files, 2018</span></li>

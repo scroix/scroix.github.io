@@ -1,6 +1,6 @@
 <figure class="media-block media-block--video{{ with .Get "wide" }} media-block--wide{{ end }}">
 	<div class="video-frame">
-		<video class="inline-loop" autoplay muted loop playsinline preload="metadata"{{ with .Get "poster" }} poster="{{ . }}"{{ end }}>
+		<video class="inline-loop" autoplay muted loop playsinline preload="metadata"{{ with .Get "width" }} width="{{ . }}"{{ end }}{{ with .Get "height" }} height="{{ . }}"{{ end }}{{ with .Get "poster" }} poster="{{ . }}"{{ end }}>
 			<source src="{{ .Get "src" }}" type="video/mp4">
 		</video>
 		<button class="loop-toggle" type="button" aria-label="Pause video loop" aria-pressed="false">pause</button>

@@ -14,7 +14,7 @@
 		<article class="project-card" data-reveal>
 			<a class="project-card-link" href="{{ $p.RelPermalink }}">
 				<div class="card-media{{ with $p.Params.hero_loop }} has-loop{{ end }}">
-					<img src="{{ $p.Params.hero_image }}" alt="{{ $p.Params.hero_alt | default $p.Title }}" loading="{{ if lt $idx 4 }}eager{{ else }}lazy{{ end }}" decoding="async">
+					<img src="{{ $p.Params.hero_image }}" {{ partial "dims.html" $p.Params.hero_image | safeHTMLAttr }} alt="{{ $p.Params.hero_alt | default $p.Title }}" loading="{{ if lt $idx 4 }}eager{{ else }}lazy{{ end }}" decoding="async">
 					{{- with $p.Params.hero_loop }}
 					<video class="card-loop" muted loop playsinline preload="none" data-src="{{ . }}" aria-hidden="true"></video>
 					{{- end }}
