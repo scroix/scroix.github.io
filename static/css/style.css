@@ -110,18 +110,38 @@ canvas#ascii-bg {
 	text-decoration: none;
 	color: var(--ink);
 	font-weight: 500;
-	transition: opacity 0.18s var(--ease-out);
+	transition: transform 0.12s var(--ease-out);
 }
 
-.logo:hover {
-	opacity: 0.72;
+@media (hover: hover) and (pointer: fine) {
+	.logo:hover .site-name {
+		opacity: 0.72;
+	}
 }
 
 .logo:active {
 	transform: translateY(1px);
 }
 
+.cat-wrap {
+	position: relative;
+	display: block;
+	width: 40px;
+	height: 32px;
+	flex: none;
+}
+
+.cat-xray {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 44px;
+	height: 32px;
+	pointer-events: none;
+}
+
 .cat {
+	position: relative;
 	display: block;
 	flex: none;
 	shape-rendering: crispEdges;
@@ -129,6 +149,10 @@ canvas#ascii-bg {
 
 .cat-body {
 	fill: currentColor;
+}
+
+.cat.is-xray .cat-body {
+	opacity: 0;
 }
 
 .cat-eyes {
@@ -158,6 +182,7 @@ canvas#ascii-bg {
 .logo .site-name {
 	font-size: 0.9375rem;
 	letter-spacing: -0.015em;
+	transition: opacity 0.18s var(--ease-out);
 }
 
 .site-nav {

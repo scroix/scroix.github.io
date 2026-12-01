@@ -8,32 +8,300 @@ const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COARSE = matchMedia('(hover: none), (pointer: coarse)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
+/* ---- Shared pointer & field state (cat <-> ASCII field) ------------- */
+const pointer = { x: -1e4, y: -1e4, lastMove: 0 };
+const fieldState = {
+  balls: [],
+  mouseWeight: 0,
+  catField: 0,
+  catCenter: null,
+  onPointerMove: null,
+  updateCat: null,
+};
+
+if (!REDUCED) {
+  addEventListener('pointermove', e => {
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.lastMove = performance.now();
+    if (fieldState.onPointerMove) fieldState.onPointerMove(pointer.x, pointer.y);
+  }, { passive: true });
+}
+
 /* ---- 1. The cat ---------------------------------------------------- */
 function initCat() {
   const cat = document.querySelector('header .cat');
   if (!cat || REDUCED) return;
+  const wrap = cat.closest('.cat-wrap');
+  const logo = cat.closest('.logo');
   const eyes = cat.querySelector('.cat-eyes');
+  const bodyPath = cat.querySelector('.cat-body');
+
+  /* Header is sticky at top: 0, so cat geometry only changes on resize. */
+  const rect = { left: 0, top: 0, cx: 0, cy: 0 };
+  function measureCat() {
+    const r = cat.getBoundingClientRect();
+    rect.left = r.left;
+    rect.top = r.top;
+    rect.cx = r.left + r.width / 2;
+    rect.cy = r.top + r.height / 2;
+    fieldState.catCenter = rect;
+  }
+  measureCat();
 
   (function blink() {
     setTimeout(() => {
-      cat.classList.add('is-blinking');
-      setTimeout(() => cat.classList.remove('is-blinking'), 130);
+      if (!document.hidden && fieldState.mouseWeight <= 0.35) {
+        cat.classList.add('is-blinking');
+        setTimeout(() => cat.classList.remove('is-blinking'), 130);
+      }
       blink();
     }, 2400 + Math.random() * 4200);
   })();
 
   let look = '';
-  addEventListener('pointermove', e => {
-    const r = cat.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2);
-    const dy = e.clientY - (r.top + r.height / 2);
+  function setLookToward(tx, ty) {
+    const dx = tx - rect.cx;
+    const dy = ty - rect.cy;
     const d = Math.hypot(dx, dy);
     const next = d < 28 ? '' : `translate(${Math.round(dx / d)} ${Math.round(dy / d)})`;
     if (next === look) return;
     look = next;
     if (next) eyes.setAttribute('transform', next);
     else eyes.removeAttribute('transform');
-  }, { passive: true });
+  }
+
+  /* Precomputed 8x6 ASCII cat tiles partitioned on integer bounds across 40x32
+     (col 1 & col 4 on row 2 align directly to the amber SVG eyes). */
+  const CAT_ASCII_MAP = [
+    '.#..#...',
+    '######..',
+    '#.##.#..',
+    '.####..#',
+    '######.#',
+    '.#######',
+  ];
+  const COL_EDGES = [0, 6, 11, 16, 21, 26, 32, 36, 40];
+  const COL_X     = [3.5, 8.5, 13.5, 18.5, 23.5, 28.5, 34.0, 38.5];
+  const ROW_EDGES = [0, 6, 11, 16, 22, 27, 32];
+  const ROW_Y     = [3.5, 8.5, 13.5, 19.0, 24.5, 29.5];
+
+  const TILES = [];
+  for (let row = 0; row < 6; row++) {
+    const y0 = ROW_EDGES[row];
+    const h = ROW_EDGES[row + 1] - y0;
+    const gy = ROW_Y[row];
+    const line = CAT_ASCII_MAP[row];
+    for (let col = 0; col < 8; col++) {
+      const x0 = COL_EDGES[col];
+      const w = COL_EDGES[col + 1] - x0;
+      const gx = COL_X[col];
+      const jh = Math.sin(col * 17.13 + row * 31.7) * 43758.5453;
+      const bh = Math.sin(col * 12.9898 + row * 78.233) * 43758.5453;
+      TILES.push({
+        col, row, x0, y0, w, h, gx, gy,
+        ink: line[col] === '#',
+        jitter: ((jh - Math.floor(jh)) - 0.5) * 6,
+        baseBit: (bh - Math.floor(bh)) > 0.5,
+      });
+    }
+  }
+
+  const W = 44;
+  const H = 32;
+  let dpr = devicePixelRatio || 1;
+  let xrayCv = null;
+  let xctx = null;
+  let solidCv = null;
+  let sctx = null;
+  let catPath = null;
+
+  function sizeXray() {
+    if (!xrayCv) return;
+    dpr = devicePixelRatio || 1;
+    const pw = Math.round(W * dpr);
+    const ph = Math.round(H * dpr);
+    if (xrayCv.width !== pw || xrayCv.height !== ph) {
+      xrayCv.width = solidCv.width = pw;
+      xrayCv.height = solidCv.height = ph;
+    }
+    xctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    xctx.font = '500 7px "IBM Plex Mono", ui-monospace, Menlo, monospace';
+    xctx.textBaseline = 'middle';
+    xctx.textAlign = 'center';
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  if (!COARSE && wrap && bodyPath && typeof Path2D === 'function') {
+    xrayCv = document.createElement('canvas');
+    xrayCv.className = 'cat-xray';
+    xrayCv.setAttribute('aria-hidden', 'true');
+    wrap.insertBefore(xrayCv, cat);
+    xctx = xrayCv.getContext('2d');
+
+    solidCv = document.createElement('canvas');
+    sctx = solidCv.getContext('2d');
+
+    catPath = new Path2D(bodyPath.getAttribute('d'));
+    sizeXray();
+  }
+
+  addEventListener('resize', () => { measureCat(); sizeXray(); }, { passive: true });
+
+  let focusActive = false;
+  let targetReveal = 0;
+  let reveal = 0;
+  let targetLX = 20;
+  let targetLY = 16;
+  let lensX = 20;
+  let lensY = 16;
+  let rafId = 0;
+  let lastFrame = 0;
+  let lastTick = -1;
+  let lastHot = false;
+
+  function ensureXrayLoop() {
+    if (rafId || !xctx) return;
+    lastFrame = performance.now();
+    rafId = requestAnimationFrame(stepXray);
+  }
+
+  function updateProximity(cx, cy) {
+    if (!xctx) return;
+    const lx = cx - rect.left;
+    const ly = cy - rect.top;
+    const inside = lx >= -6 && lx <= 46 && ly >= -6 && ly <= 38;
+    const dist = Math.hypot(lx - 20, ly - 16);
+    if (inside || dist < 36) {
+      targetLX = clamp(lx, 0, 40);
+      targetLY = clamp(ly, 0, 32);
+      targetReveal = inside ? 1 : clamp(1 - (dist - 16) / 20, 0.35, 1);
+      ensureXrayLoop();
+    } else if (!focusActive) {
+      targetReveal = 0;
+    }
+  }
+
+  function stepXray(now) {
+    rafId = 0;
+    if (document.hidden) {
+      if (targetReveal > 0 || reveal > 0) rafId = requestAnimationFrame(stepXray);
+      return;
+    }
+
+    const dt = Math.min(0.1, (now - lastFrame) / 1000);
+    lastFrame = now;
+
+    /* Snappy asymmetric timing: deliberate reveal, crisp close */
+    const rate = targetReveal > reveal ? 11 : 16;
+    reveal += (targetReveal - reveal) * Math.min(1, dt * rate);
+    lensX += (targetLX - lensX) * Math.min(1, dt * 18);
+    lensY += (targetLY - lensY) * Math.min(1, dt * 18);
+
+    if (reveal < 0.01 && targetReveal === 0) {
+      reveal = 0;
+      lastTick = -1;
+      cat.classList.remove('is-xray');
+      xctx.clearRect(0, 0, W, H);
+      return;
+    }
+
+    const settled = Math.abs(targetReveal - reveal) < 0.002 &&
+      Math.abs(targetLX - lensX) < 0.15 &&
+      Math.abs(targetLY - lensY) < 0.15;
+    if (settled) {
+      reveal = targetReveal;
+      lensX = targetLX;
+      lensY = targetLY;
+    }
+
+    const slowTick = Math.floor(now / 420);
+    const isHot = fieldState.catField > 0.55;
+    if (settled && slowTick === lastTick && isHot === lastHot) {
+      rafId = requestAnimationFrame(stepXray);
+      return;
+    }
+    lastTick = slowTick;
+    lastHot = isHot;
+
+    cat.classList.add('is-xray');
+    const reach = 48 * reveal;
+
+    /* Count flipped tiles so we can skip solidCv completely when fully revealed */
+    let flippedCount = 0;
+    for (let i = 0; i < TILES.length; i++) {
+      const t = TILES[i];
+      const on = Math.hypot(t.gx - lensX, t.gy - lensY) + t.jitter < reach;
+      t.on = on;
+      if (on) flippedCount++;
+    }
+    const allFlipped = flippedCount === TILES.length;
+
+    if (!allFlipped) {
+      sctx.clearRect(0, 0, W, H);
+      sctx.save();
+      sctx.scale(2, 2);
+      sctx.fillStyle = '#111111';
+      sctx.fill(catPath);
+      sctx.restore();
+    }
+
+    xctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < TILES.length; i++) {
+      const t = TILES[i];
+      if (!t.on) continue;
+      if (!allFlipped) sctx.clearRect(t.x0, t.y0, t.w, t.h);
+      if (!t.ink) continue;
+
+      const flipHash = Math.sin(t.col * 41.3 + t.row * 19.7 + slowTick * 0.73) * 43758.5453;
+      const flipFrac = flipHash - Math.floor(flipHash);
+      const bit = t.baseBit !== (flipFrac > 0.86) ? '1' : '0';
+      xctx.fillStyle = (isHot && flipFrac > 0.78) ? '#d21c1c' : '#111111';
+      xctx.fillText(bit, t.gx, t.gy);
+    }
+
+    if (!allFlipped) xctx.drawImage(solidCv, 0, 0, W, H);
+
+    rafId = requestAnimationFrame(stepXray);
+  }
+
+  fieldState.onPointerMove = (x, y) => {
+    setLookToward(x, y);
+    updateProximity(x, y);
+  };
+
+  function releaseXray() {
+    if (!focusActive) targetReveal = 0;
+  }
+  document.addEventListener('pointerleave', releaseXray);
+  addEventListener('blur', releaseXray);
+
+  if (logo && xctx) {
+    logo.addEventListener('focusin', () => {
+      if (!logo.matches(':focus-visible')) return;
+      focusActive = true;
+      targetLX = 20;
+      targetLY = 16;
+      targetReveal = 1;
+      ensureXrayLoop();
+    });
+    logo.addEventListener('focusout', () => {
+      focusActive = false;
+      targetReveal = 0;
+    });
+  }
+
+  fieldState.updateCat = now => {
+    const idle = pointer.lastMove === 0 || (now - pointer.lastMove > 2200);
+    if (!idle || !fieldState.balls.length) return;
+    let best = fieldState.balls[0];
+    let bestScore = Infinity;
+    for (const b of fieldState.balls) {
+      const score = Math.hypot(b[0] - rect.cx, b[1] - rect.cy) / (b[2] || 100);
+      if (score < bestScore) { bestScore = score; best = b; }
+    }
+    setLookToward(best[0], best[1]);
+  };
 }
 
 /* ---- 2. Scroll reveals ---------------------------------------------- */
@@ -57,19 +325,21 @@ function initField() {
   const cv = document.getElementById('ascii-bg');
   if (!cv || innerWidth < 760) return;
   const ctx = cv.getContext('2d');
-  const dpr = devicePixelRatio || 1;
+  let dpr = devicePixelRatio || 1;
   const CHARS = ' ··0011';
   const CELL = 9;
+  const FONT = `${CELL * 0.9}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
   const VOL = cv.hasAttribute('data-quiet') ? 0.5 : 1;
 
   function size() {
-    cv.width = innerWidth * dpr;
-    cv.height = innerHeight * dpr;
+    dpr = devicePixelRatio || 1;
+    cv.width = Math.round(innerWidth * dpr);
+    cv.height = Math.round(innerHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = FONT;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
   }
-
-  const mouse = { x: -1e4, y: -1e4 };
-  addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
 
   /* Optional colour-reveal stages (e.g. About portrait): wherever the ASCII
      metaball field washes over the element, reveal the underlying colour. */
@@ -83,14 +353,15 @@ function initField() {
     const mask = document.createElement('canvas');
     mask.width = 48;
     mask.height = 60;
+    const mctx = mask.getContext('2d');
     return {
       stage,
       img,
       overlay,
       octx: overlay.getContext('2d'),
       mask,
-      mctx: mask.getContext('2d'),
-      mimg: mask.getContext('2d').createImageData(48, 60),
+      mctx,
+      mimg: mctx.createImageData(48, 60),
     };
   }).filter(Boolean);
 
@@ -116,9 +387,10 @@ function initField() {
         for (let px = 0; px < mw; px++) {
           const vx = rect.left + ((px + 0.5) / mw) * rect.width;
           let v = 0;
-          for (const [bx, by, br] of balls) {
-            const dx = vx - bx, dy = vy - by;
-            v += (br * br) / (dx * dx + dy * dy + br * br * 0.3);
+          for (let i = 0; i < balls.length; i++) {
+            const b = balls[i];
+            const dx = vx - b[0], dy = vy - b[1];
+            v += b[3] / (dx * dx + dy * dy + b[4]);
           }
           v = clamp(v * 0.5 - 0.16, 0, 1);
           const a = v > 0 ? Math.min(255, Math.round(Math.pow(clamp(v * 1.75, 0, 1), 0.75) * fade * 255)) : 0;
@@ -151,7 +423,7 @@ function initField() {
 
       /* Draw matching ASCII glyphs in front of the photo, locked to the
          global CELL grid so characters cross the photo edge seamlessly. */
-      octx.font = `${CELL * 0.9}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
+      octx.font = FONT;
       octx.textBaseline = 'middle';
       octx.textAlign = 'center';
       const startX = Math.floor((rect.left - CELL / 2) / CELL) * CELL + CELL / 2;
@@ -160,9 +432,10 @@ function initField() {
         const ly = vy - rect.top;
         for (let vx = startX; vx <= rect.right + CELL; vx += CELL) {
           let v = 0;
-          for (const [bx, by, br] of balls) {
-            const dx = vx - bx, dy = vy - by;
-            v += (br * br) / (dx * dx + dy * dy + br * br * 0.3);
+          for (let i = 0; i < balls.length; i++) {
+            const b = balls[i];
+            const dx = vx - b[0], dy = vy - b[1];
+            v += b[3] / (dx * dx + dy * dy + b[4]);
           }
           v = clamp(v * 0.5 - 0.2, 0, 1);
           const idx = Math.min(CHARS.length - 1, (v * CHARS.length) | 0);
@@ -177,31 +450,49 @@ function initField() {
   }
 
   let mouseWeight = 0;
+  function makeBall(x, y, r) {
+    const r2 = r * r;
+    return [x, y, r, r2, r2 * 0.3];
+  }
 
   function draw(t, dt, fade = 1) {
     const w = innerWidth, h = innerHeight;
     ctx.clearRect(0, 0, w, h);
-    ctx.font = `${CELL * 0.9}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'center';
     const balls = [
-      [w * (0.5 + 0.38 * Math.sin(t * 0.21)), h * (0.45 + 0.32 * Math.cos(t * 0.16)), 150],
-      [w * (0.5 + 0.33 * Math.cos(t * 0.13 + 2.4)), h * (0.5 + 0.34 * Math.sin(t * 0.19 + 0.8)), 120],
+      makeBall(w * (0.5 + 0.38 * Math.sin(t * 0.21)), h * (0.45 + 0.32 * Math.cos(t * 0.16)), 150),
+      makeBall(w * (0.5 + 0.33 * Math.cos(t * 0.13 + 2.4)), h * (0.5 + 0.34 * Math.sin(t * 0.19 + 0.8)), 120),
     ];
     let nearest = Infinity;
-    for (const [bx, by, br] of balls) {
-      nearest = Math.min(nearest, Math.hypot(mouse.x - bx, mouse.y - by) / br);
+    for (let i = 0; i < balls.length; i++) {
+      const b = balls[i];
+      nearest = Math.min(nearest, Math.hypot(pointer.x - b[0], pointer.y - b[1]) / b[2]);
     }
     const engaged = clamp(2.2 - nearest, 0, 1);
     mouseWeight += (engaged - mouseWeight) * Math.min(1, dt * 5);
-    if (mouseWeight > 0.02) balls.push([mouse.x, mouse.y, 90 * mouseWeight]);
+    if (mouseWeight > 0.02) balls.push(makeBall(pointer.x, pointer.y, 90 * mouseWeight));
 
+    fieldState.balls = balls;
+    fieldState.mouseWeight = mouseWeight;
+
+    const cc = fieldState.catCenter;
+    if (cc) {
+      let cvCat = 0;
+      for (let i = 0; i < balls.length; i++) {
+        const b = balls[i];
+        const dx = cc.cx - b[0], dy = cc.cy - b[1];
+        cvCat += b[3] / (dx * dx + dy * dy + b[4]);
+      }
+      fieldState.catField = clamp(cvCat * 0.5 - 0.16, 0, 1) * fade;
+    }
+
+    const nBalls = balls.length;
     for (let y = CELL / 2; y < h; y += CELL) {
       for (let x = CELL / 2; x < w; x += CELL) {
         let v = 0;
-        for (const [bx, by, br] of balls) {
-          const dx = x - bx, dy = y - by;
-          v += (br * br) / (dx * dx + dy * dy + br * br * 0.3);
+        for (let i = 0; i < nBalls; i++) {
+          const b = balls[i];
+          const dx = x - b[0], dy = y - b[1];
+          v += b[3] / (dx * dx + dy * dy + b[4]);
         }
         v = clamp(v * 0.5 - 0.2, 0, 1);
         const idx = Math.min(CHARS.length - 1, (v * CHARS.length) | 0);
@@ -217,18 +508,29 @@ function initField() {
   }
 
   size();
-  addEventListener('resize', () => { size(); if (REDUCED) draw(2.5, 0, 1); });
+  addEventListener('resize', () => { size(); if (REDUCED) draw(2.5, 0, 1); }, { passive: true });
   if (REDUCED) { draw(2.5, 0, 1); return; }
 
   const t0 = performance.now();
   let last = t0;
+  let lastOpacity = '';
   (function frame(now) {
     requestAnimationFrame(frame);
-    const dt = (now - last) / 1000; last = now;
+    const dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (document.hidden) return;
     const fade = clamp(1 - scrollY / (innerHeight * 0.85), 0, 1);
-    cv.style.opacity = fade.toFixed(2);
-    if (document.hidden || fade === 0) return;
-    draw((now - t0) / 1000, dt, fade);
+    const op = fade.toFixed(2);
+    if (op !== lastOpacity) {
+      cv.style.opacity = op;
+      lastOpacity = op;
+    }
+    if (fade > 0) {
+      draw((now - t0) / 1000, dt, fade);
+      if (fieldState.updateCat) fieldState.updateCat(now);
+    } else {
+      fieldState.catField = 0;
+      fieldState.mouseWeight = 0;
+    }
   })(t0);
 }
 
