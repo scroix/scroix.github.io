@@ -10,13 +10,11 @@ weight: 10
 hero_image: "/media/museums-victoria/mv-mm-giant-eye-hero.jpg"
 hero_alt: "Live magnified projection of a visitor's eye on the gallery wall beside the Giant Eye antique microscope"
 stack:
-  - "Python"
-  - "Nodel"
-  - "Modbus (ADAM-6066)"
-  - "Arduino"
-  - "Basler USB3 / SICK IR"
-  - "OBS-Studio / WebSockets"
-  - "VLC"
+  - "Show Control"
+  - "Industrial I/O"
+  - "Microcontrollers"
+  - "Machine Vision"
+  - "Live Video"
 collaborators:
   - "Museums Victoria Exhibition Design, Curatorial, and Multimedia Engineering teams"
   - "Studio Mether (exhibition design)"
@@ -43,7 +41,7 @@ Across the room, *Security Desk* let visitors play night watchman over miniature
 
 {{< pair src1="/media/museums-victoria/mv-mm-security-desk.jpg" cap1="Security Desk: 12 physical trigger buttons, three LG console displays, and the synchronised overhead projection wall." src2="/media/museums-victoria/mv-mm-security-desk-iso.png" cap2="Isometric signal flow: twin ADAM-6066 Modbus relays feeding Nodel and custom VLC timecode sync across four Intel NUCs." framed2="true" >}}
 
-Each button wired into two Advantech `ADAM-6066` Modbus I/O modules feeding Nodel. Pressing a button coordinated four Intel NUCs driving three 22-inch LG console monitors and a Panasonic overhead projector. Because the console monitors and main projection needed to stay frame-consistent across clips, I wrote a custom Python VLC wrapper (`complex_vlc_player.py`) that polled playback timecode and triggered synchronised transitions across all four machines through Nodel.
+Each button wired into two Advantech `ADAM-6066` Modbus I/O modules feeding Nodel. Pressing a button coordinated four Intel NUCs driving three 22-inch LG console monitors and a Panasonic overhead projector. Because the console monitors and main projection needed to stay frame-consistent across clips, I wrote a custom Python VLC wrapper that polled playback timecode and triggered synchronised transitions across all four machines through Nodel.
 
 {{< figure src="/media/museums-victoria/mv-mm-security-desk-commissioning.jpg" caption="Commissioning the Security Desk button wiring and console playback on the gallery floor." compact="true" >}}
 

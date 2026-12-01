@@ -3,7 +3,7 @@ title: "Australian Stockman's Hall of Fame"
 org: "Australian Stockman's Hall of Fame"
 location: "Longreach, Queensland"
 period: "2020 - 2021"
-role: "Systems Integrator, Show Control Architect, and Support Lead"
+role: "Systems Integrator"
 summary: "Nodel show control, Kinect Welcome Wall digital kelpies, and remote-region systems integration for a $15M outback museum redevelopment."
 featured: false
 weight: 9
@@ -11,11 +11,9 @@ hero_image: "/media/ashof/ashof-welcome-wall-hero.jpg"
 hero_alt: "Visitors walking past the wide Welcome Wall projection at the Australian Stockman's Hall of Fame"
 hero_loop: "/media/ashof/ashof-kelpie-follow-loop.mp4"
 stack:
-  - "Nodel"
-  - "Python"
-  - "Azure Kinect"
+  - "Show Control"
+  - "Depth Tracking"
   - "AV Systems Integration"
-  - "Remote Telemetry"
 collaborators:
   - "Art Processors creative, software, and site commissioning teams"
   - "Australian Stockman's Hall of Fame, Longreach"
@@ -27,7 +25,7 @@ links:
 
 {{< loop src="/media/ashof/ashof-kelpie-follow-loop.mp4" width="734" height="410" poster="/media/ashof/ashof-welcome-wall-hero.jpg" caption="Kinect depth tracking on the Welcome Wall: animated kelpies spot a visitor and trot alongside them down the hall." >}}
 
-The $15M redevelopment of the Australian Stockman's Hall of Fame in Longreach, central-west Queensland, was the project that first brought me to Art Processors as a contractor before I joined full time. I stepped into systems integration, architected the site's Nodel show-control fleet (`nodel-ashof`), built the Kinect tracking for the *Welcome Wall*, and led post-opening technical support.
+The $15M redevelopment of the Australian Stockman's Hall of Fame in Longreach, central-west Queensland, was the project that first brought me to Art Processors as a contractor before I joined full time. I stepped into systems integration, architected the site's Nodel show-control fleet, built the Kinect tracking for the *Welcome Wall*, and led post-opening technical support.
 
 ## Building for a museum 1,200km from Brisbane
 

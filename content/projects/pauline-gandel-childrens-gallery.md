@@ -3,7 +3,7 @@ title: "Pauline Gandel Children's Gallery"
 org: "Museums Victoria"
 location: "Melbourne Museum"
 period: "2017"
-role: "Lead Technician and Interactive Developer"
+role: "Lead Technician"
 summary: "Triple award-winning permanent children's gallery: capacitive drum machine, three-projector mirrored disco sync, Unity colour-book, and Nodel show control."
 featured: false
 weight: 12
@@ -15,12 +15,11 @@ awards:
 hero_image: "/media/museums-victoria/mv-childrens-gallery-hero.jpg"
 hero_alt: "Children dancing across the illuminated three-projector mirrored disco floor in the Pauline Gandel Children's Gallery"
 stack:
-  - "Python"
-  - "Nodel"
-  - "Adafruit MPR121"
-  - "Unity"
+  - "Capacitive Sensing"
   - "Projection Sync"
-  - "Contact-Closure Control"
+  - "Real-Time 3D"
+  - "Hardware I/O"
+  - "Show Control"
 collaborators:
   - "Museums Victoria Multimedia Engineering, Exhibition Design, and Early Childhood teams"
   - "Photography: John Gollings"

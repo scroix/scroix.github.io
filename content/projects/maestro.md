@@ -3,7 +3,7 @@ title: "Maestro"
 org: "Museums of History NSW"
 location: "Museum of Sydney"
 period: "2023"
-role: "Technical Lead and Systems Developer"
+role: "Technical Lead"
 summary: "Gesture-driven conducting room at the Museum of Sydney, built with TouchDesigner, Kinect, Ableton Live, and 7800px curved projection for the Sydney Opera House's 50th anniversary."
 featured: true
 weight: 2
@@ -11,12 +11,10 @@ hero_image: "/media/maestro/maestro-conducting-hero.jpg"
 hero_alt: "Visitors conducting responsive golden light ribbons across the curved Maestro projection wall"
 hero_loop: "/media/maestro/maestro-conducting-loop.mp4"
 stack:
-  - "TouchDesigner"
-  - "Python"
-  - "Azure Kinect"
-  - "Ableton Live"
-  - "MadMapper"
-  - "OSC"
+  - "Gesture Tracking"
+  - "Real-Time Graphics"
+  - "Interactive Audio"
+  - "Projection Mapping"
 collaborators:
   - "Art Processors design, sound, and creative production teams"
   - "Museums of History NSW (The People's House: Sydney Opera House at 50)"
@@ -39,7 +37,7 @@ Gesture rooms fail quickly when every visitor has equal control over tempo and m
 - **Front Maestro zones** give visitors closer to the wall direct control over melody, harmony, and rhythm stems.
 - **Rear Impressionist zones** read broader body velocity to swell overall orchestral volume and visual intensity, so anyone lingering at the back still shapes the room.
 
-Inside TouchDesigner, I wrote a custom `maestro_tdableton_bridge.tox` component that converts smoothed skeletal velocity, hand height, and dwell state into continuous OSC control streams for Ableton Live. Keeping musical quantisation inside Ableton meant rapid arm movements felt immediate while still landing on the beat.
+Inside TouchDesigner, I wrote a custom bridge component that converts smoothed skeletal velocity, hand height, and dwell state into continuous OSC control streams for Ableton Live. Keeping musical quantisation inside Ableton meant rapid arm movements felt immediate while still landing on the beat.
 
 {{< figure src="/media/maestro/maestro-bts-projection-grid.jpg" caption="7800x1920 curved projection warp and blend alignment in MadMapper. Photo: Declan May." >}}
 

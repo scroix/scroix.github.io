@@ -2,7 +2,7 @@
 title: "HAL Systems"
 org: "HAL Systems / Featherston House"
 location: "Ivanhoe, Melbourne"
-period: "2017 - 2022, 2026"
+period: "2017 - 2022, 2026 - present"
 role: "Lead Software Engineer"
 summary: "Weather-predictive adaptive climate control platform built for Robin Boyd's 1960s Featherston House and still running today."
 featured: true
@@ -10,14 +10,11 @@ weight: 4
 hero_image: "/media/hal/hal-featherston-hero.jpg"
 hero_alt: "Interior of Robin Boyd's 1960s Featherston House in Ivanhoe, Melbourne"
 stack:
-  - "Python"
-  - "Nodel"
-  - "Raspberry Pi"
-  - "Modbus (Advantech ADAM)"
-  - "Flask"
-  - "InfluxDB / Flux"
-  - "Grafana"
-  - "ASHRAE-55"
+  - "Building Automation"
+  - "Embedded Linux"
+  - "Industrial I/O"
+  - "Time-Series Telemetry"
+  - "Predictive Control"
 collaborators:
   - "Julian Featherston (Founder and hardware/building partner)"
   - "Vicky Featherston and Mary Featherston (Featherston House)"

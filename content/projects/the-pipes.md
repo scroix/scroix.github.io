@@ -10,9 +10,8 @@ weight: 13
 hero_image: "/media/the-pipes/the-pipes-hero.jpg"
 hero_alt: "Illuminated 11-metre LED poles of The Pipes rising against the dusk sky at Prahran Square"
 stack:
-  - "Unity"
-  - "C#"
-  - "UI / UX Tooling"
+  - "Content Authoring Tools"
+  - "Real-Time 3D"
   - "Spatial Lighting"
 collaborators:
   - "REELIZE.STUDIO (creative technology partner)"

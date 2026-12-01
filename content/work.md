@@ -1,7 +1,7 @@
 ---
 title: "Work"
 eyebrow: "Timeline / 2012 - present"
-lede: "A decade of designing, building, and running technology for museums, live installations, and adaptive buildings, starting from broadcast TV and live music."
+lede: "Over a decade of designing, building, and running technology for museums, live installations, and adaptive buildings, starting from broadcast TV and live music."
 wide: true
 ---
 
@@ -12,7 +12,7 @@ wide: true
 	<div class="timeline-body">
 		<h3>Art Processors</h3>
 		<p class="timeline-role">Lead Creative Technologist from Oct 2021 (Creative Technologist from Nov 2020)</p>
-		<p>Manage a technical team of four and run AP Lab, the studio's internal prototyping lab. Technical lead for the technology stream of Mona's $100M library wing, <a href="/projects/phrontisterion/">Phrontisterion</a> (2023 - 2026), where I co-led the computer vision pipeline scaling shelf-camera book ID to 25,000 books and still lead support.</p>
+		<p>Manage a technical team of four and run AP Lab, the studio's internal prototyping lab. Technical lead for Mona's $100M library wing, <a href="/projects/phrontisterion/">Phrontisterion</a> (2023 - 2026), where I co-led the computer vision pipeline scaling shelf-camera book ID to 25,000 books and still lead support.</p>
 		<p>Previously led technical delivery across <a href="/projects/maestro/">Maestro</a> (Museum of Sydney, 2023), <a href="/projects/pentridge/">Pentridge Prison Tours</a> (2023 Good Design Best in Class and VPDA Winner), <a href="/projects/great-southern-land/">Great Southern Land</a> (NMA, 2022), <a href="/projects/decoded/">Decoded</a> (NMA and ASD, 2023 MUSE Winner), and the <a href="/projects/ashof/">Australian Stockman's Hall of Fame</a> (Longreach, 2021).</p>
 	</div>
 </div>
@@ -22,7 +22,7 @@ wide: true
 	<div class="timeline-body">
 		<h3>REELIZE.STUDIO</h3>
 		<p class="timeline-role">Creative Technologist</p>
-		<p>Designed playback, NDI, and CMS systems for the University of Melbourne's 226-screen <a href="/projects/digital-bricks/">Digital Bricks</a> facade at Science Gallery Melbourne. Built Unity authoring tools for <a href="/projects/the-pipes/">The Pipes</a> at Prahran Square (28 eleven-metre LED poles) and containerised early GAN and GPT-3 prototypes.</p>
+		<p>Designed playback, NDI, and CMS systems for the University of Melbourne's 226-screen <a href="/projects/digital-bricks/">Digital Bricks</a> facade at Science Gallery Melbourne. Built Unity authoring tools for <a href="/projects/the-pipes/">The Pipes</a> at Prahran Square (28 eleven-metre LED poles) and containerised generative video prototypes.</p>
 	</div>
 </div>
 
@@ -49,7 +49,7 @@ wide: true
 	<div class="timeline-body">
 		<h3>RMIT University</h3>
 		<p class="timeline-role">Tutor, Guest Lecturer, and Program Advisory Committee</p>
-		<p>Co-designed and tutored RMIT's first Programming Internet of Things course (<code>COSC2674</code>) and tutored Java Object-Oriented Programming (<code>COSC2511</code>) in 2017 - 2018. Guest lectured on museum technology (2018) and served on the RMIT TAFE AV Program Advisory Committee (2016 - 2019).</p>
+		<p>Co-designed and tutored RMIT's first Programming Internet of Things course and tutored Java Object-Oriented Programming in 2017 - 2018. Guest lectured on museum technology (2018) and served on the RMIT TAFE AV Program Advisory Committee (2016 - 2019).</p>
 	</div>
 </div>
 
@@ -72,7 +72,7 @@ wide: true
 	<div class="timeline-period">2014 - 2019</div>
 	<div class="timeline-body">
 		<h3>Bachelor of Software Engineering</h3>
-		<p class="timeline-role">RMIT University (GPA 3.5 / 4.0) / Golden Key Honour Society (2015)</p>
+		<p class="timeline-role">RMIT University / Golden Key Honour Society (2015)</p>
 		<p>Completed alongside full-time engineering work at Museums Victoria and HAL Systems.</p>
 	</div>
 </div>
@@ -89,7 +89,7 @@ wide: true
 	<div class="timeline-period">2012 - 2013</div>
 	<div class="timeline-body">
 		<h3>Diploma of Creative Media Systems (AV) &amp; Certificate IV in AV</h3>
-		<p class="timeline-role">RMIT University (Diploma GPA 3.6, Cert IV GPA 3.1) / SMPTE Young Industry Person of the Year (2013)</p>
+		<p class="timeline-role">RMIT University / SMPTE Young Industry Person of the Year (2013)</p>
 	</div>
 </div>
 

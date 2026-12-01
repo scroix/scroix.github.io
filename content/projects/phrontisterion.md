@@ -3,7 +3,7 @@ title: "Phrontisterion"
 org: "Museum of Old and New Art (Mona)"
 location: "Hobart, Tasmania"
 period: "2023 - 2026"
-role: "Technical Lead (Technology Stream) and ML Lead"
+role: "Technical Lead"
 summary: "Technology architecture, computer vision book tracking, and tactile rare-book interactives for Mona's $100M underground library wing."
 featured: true
 weight: 1
@@ -11,14 +11,12 @@ hero_image: "/media/mona/mona-livebays-hero.jpg"
 hero_alt: "Live Bays illuminated bookshelves inside Mona's Phrontisterion library"
 hero_loop: "/media/mona/mona-livebays-loop.mp4"
 stack:
-  - "Python"
-  - "PyTorch"
-  - "YOLOv8m"
-  - "CoreML"
-  - "Blender"
-  - "pydantic-ai"
+  - "Computer Vision"
+  - "Synthetic Data"
+  - "LLMs"
   - "LiDAR"
   - "Projection Mapping"
+  - "Tactile Hardware"
 collaborators:
   - "Andy Perkins (ML pipeline architecture and primary pipeline engineering)"
   - "Edward Blake (Creative Director, co-author of Museum iD article)"
@@ -40,7 +38,7 @@ links:
 
 {{< loop src="/media/mona/mona-livebays-loop.mp4" width="960" height="634" poster="/media/mona/mona-livebays-hero.jpg" caption="Live Bays: touching a book on the 15-metre wall illuminates its neighbours and surfaces context directly on the timber shelves. Video courtesy Mona / Art Processors." >}}
 
-Phrontisterion is Mona's $100M library wing in Hobart, holding David Walsh's collection of roughly 30,000 books in an underground room without Dewey numbers or standard shelves. I was technical lead for the technology stream at Art Processors, working alongside architects Fender Katsalidis, the builder, and Mona's library staff from early design through to opening on 22 June 2026, and I still lead support for the space.
+Phrontisterion is Mona's $100M library wing in Hobart, holding David Walsh's collection of roughly 30,000 books in an underground room without Dewey numbers or standard shelves. I was technical lead at Art Processors, working alongside architects Fender Katsalidis, the builder, and Mona's library staff from early design through to opening on 22 June 2026, and I still lead support for the space.
 
 Because books in Phrontisterion are meant to be picked up, moved, and discovered through odd thematic links rather than strict taxonomy, the library needed a way to know which book is sitting where without sticking RFID tags into rare editions. Andy Perkins and I led the machine learning work to scale shelf-camera book identification from an initial 100-book prototype up to 25,000 books. Andy built most of the production pipeline; I set technical direction and trained the models.
 
@@ -54,7 +52,7 @@ Custom CNN spine classifiers trained on that synthetic set hit 94% average accur
 
 {{< pair src1="/media/mona/mona-cv-spine-detection.jpg" cap1="Fine-tuned YOLOv8m spine detection running on live shelf imagery." src2="/media/mona/mona-blender-twin-vs-real.jpg" cap2="Synthetic Blender shelf twin compared against a real physical bay." >}}
 
-In 2026 I also rebuilt the LLM layer behind Catsys, the internal cataloguing assistant, moving it onto `pydantic-ai` with Gemini 3 Flash, structured `pydantic-evals` checks, and Gemini grounded search so librarians could validate bibliographic data without chasing silent hallucinations.
+In 2026 I also rebuilt the LLM layer behind the library's internal cataloguing assistant, adding structured evaluation checks and grounded search so librarians could validate bibliographic data without chasing silent hallucinations.
 
 ## Live Bays and The Dial
 

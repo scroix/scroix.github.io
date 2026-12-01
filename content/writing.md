@@ -38,13 +38,13 @@ wide: true
 	<li><a href="https://www.timeandtide.info/post/the-art-of-getting-lost-david-walsh-s-library-beneath-the-earth">The Art of Getting Lost: David Walsh's Library Beneath the Earth</a> <span class="meta-inline">Time and Tide, 2026</span></li>
 </ul>
 
-### HAL Systems and Featherston House (2018 - 2021)
+### HAL Systems and Featherston House (2018 - 2023)
 
 <ul class="plain-list">
 	<li><a href="https://thedesignfiles.net/2018/06/mary-featherstons-granny-flat">A Spectacular Update for Mary Featherston's Iconic Featherston House</a> <span class="meta-inline">The Design Files, Jun 2018</span></li>
 	<li><a href="https://www.archdaily.com/912803/featherston-studio-two-feathers">Featherston Studio / Two Feathers</a> <span class="meta-inline">ArchDaily, 2019</span></li>
 	<li><a href="https://thedesignfiles.net/2021/12/homes-featherston-house-robin-boyd-ivanhoe">A New Era For The Iconic Featherston House</a> <span class="meta-inline">The Design Files, Dec 2021</span></li>
-	<li><a href="https://www.smartcompany.com.au/technology/emerging-technology/hal-systems-raises-850000-ai-climate-control-energy-savings/">HAL Systems raises $850,000 for AI climate control and energy savings</a> <span class="meta-inline">SmartCompany</span></li>
+	<li><a href="https://www.smartcompany.com.au/technology/emerging-technology/hal-systems-raises-850000-ai-climate-control-energy-savings/">HAL Systems raises $850,000 for AI climate control and energy savings</a> <span class="meta-inline">SmartCompany, Aug 2023</span></li>
 </ul>
 
 ### Exhibitions and spatial audio (2018 - 2023)

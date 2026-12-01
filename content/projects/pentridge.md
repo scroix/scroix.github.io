@@ -3,7 +3,7 @@ title: "Pentridge Prison Tours"
 org: "National Trust of Australia (Victoria)"
 location: "Coburg, Melbourne"
 period: "2021 - 2023"
-role: "Systems Architect and Show Control Lead"
+role: "Systems Architect"
 summary: "Heritage-sensitive show control, cell projections, DMX lighting, and repurposed vintage radios inside Melbourne's bluestone prison."
 featured: false
 weight: 8
@@ -14,10 +14,9 @@ awards:
 hero_image: "/media/pentridge/pentridge-h-division-hero.jpg"
 hero_alt: "Illuminated bluestone corridor inside Pentridge Prison H-Division"
 stack:
-  - "Nodel"
-  - "DMX / ArtNet"
-  - "BrightSign"
-  - "LiveSync"
+  - "Show Control"
+  - "Architectural Lighting"
+  - "Synchronised Media"
   - "Custom Audio Hardware"
 collaborators:
   - "Art Processors experience design, audio, and installation teams"

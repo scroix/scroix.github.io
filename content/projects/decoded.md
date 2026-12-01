@@ -4,7 +4,7 @@ org: "National Museum of Australia & ASD"
 location: "Canberra"
 period: "2021 - 2022"
 role: "Technical Lead"
-summary: "75th-anniversary exhibition for the Australian Signals Directorate combining floor sensors, two-way mirrors, cipher columns, and multiplayer Unity."
+summary: "75th-anniversary exhibition for the Australian Signals Directorate combining presence sensors, two-way mirrors, cipher columns, and multiplayer Unity."
 featured: false
 weight: 7
 award_short: "2023 MUSE Creative Awards Winner"
@@ -13,13 +13,12 @@ awards:
 hero_image: "/media/decoded/decoded-pentagon-cipher-hero.jpg"
 hero_alt: "Five Eyes pentagon pillars, floor intercept rings, and ceiling-height digital cipher column inside Decoded"
 stack:
-  - "Unity"
-  - "Python"
-  - "Floor Sensors"
-  - "Image Recognition"
+  - "Real-Time 3D"
+  - "Sensors"
+  - "Computer Vision"
   - "Show Control"
 collaborators:
-  - "Jamie Houge (Technical lead partner across NMA05 / NMA07)"
+  - "Jamie Houge (Technical lead partner)"
   - "Art Processors creative, software, and installation teams"
   - "National Museum of Australia and Australian Signals Directorate"
 links:
@@ -37,11 +36,11 @@ links:
 
 {{< figure src="/media/decoded/decoded-pentagon-cipher-hero.jpg" caption="Five Eyes pentagon pillars, illuminated floor rings, and the ceiling-height digital cipher column." >}}
 
-*Decoded: 75 Years of the Australian Signals Directorate* opened at the National Museum of Australia in 2022 and won a 2023 MUSE Creative Award. Working alongside Jamie Houge as technical lead across the NMA05 and NMA07 streams, I helped turn signals intelligence history into a room of physical puzzles rather than walls of dense text.
+*Decoded: 75 Years of the Australian Signals Directorate* opened at the National Museum of Australia in 2022 and won a 2023 MUSE Creative Award. Working alongside Jamie Houge as technical lead, I helped turn signals intelligence history into a room of physical puzzles rather than walls of dense text.
 
 ## Physical triggers and hidden artifacts
 
-The gallery centres on five pentagon-arranged pillars representing the Five Eyes alliance and a ceiling-height animated cipher wheel. Instead of open vitrines, key historical objects sit behind two-way mirrors: when visitors step onto floor intercept sensors in the right spots, internal lighting fades up to reveal the artifact hidden inside the column.
+The gallery centres on five pentagon-arranged pillars representing the Five Eyes alliance and a ceiling-height animated cipher wheel. Instead of open vitrines, key historical objects sit behind two-way mirrors: when visitors step beneath the directional speakers, built-in sensors trigger internal lighting that fades up to reveal the artifact hidden inside the column.
 
 {{< pair src1="/media/decoded/decoded-cipher-closeup.jpg" cap1="Close-up of the illuminated cipher column pulsing live intercepts through the room." src2="/media/decoded/decoded-silhouettes.jpg" cap2="Projected silhouettes and layered spatial media inside the exhibition." >}}
 
