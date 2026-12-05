@@ -102,9 +102,18 @@
 	<div class="shell footer-inner">
 		<span class="footer-note">Melbourne, Australia</span>
 		<nav class="footer-links" aria-label="External links">
-			<a href="{{ .Site.Params.github }}" rel="me">GitHub</a>
-			<a href="{{ .Site.Params.gitlab }}" rel="me">GitLab</a>
-			<a href="{{ .Site.Params.linkedin }}" rel="me">LinkedIn</a>
+			<a href="{{ .Site.Params.github }}" rel="me">
+				<svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3 1h2v1h1v1h4V2h1V1h2v2h1v5h-1v1h-1v1h-1v4h-2v-2H7v2H5v-2H3v-1H2v-1H1v-1h1v1h2v1h1v-1H4V9H3V8H2V3h1z"/></svg>
+				<span>GitHub</span>
+			</a>
+			<a href="{{ .Site.Params.gitlab }}" rel="me">
+				<svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 1h2v1h1v2h6V2h1V1h2v2h1v3h1v2h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3v-1H2V9H1V8H0V6h1V3h1z"/></svg>
+				<span>GitLab</span>
+			</a>
+			<a href="{{ .Site.Params.linkedin }}" rel="me">
+				<svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 2h2v2H2zM2 5h2v8H2zM6 5h2v1h1V5h3v1h2v7h-2V7H9v1H8v5H6z"/></svg>
+				<span>LinkedIn</span>
+			</a>
 		</nav>
 	</div>
 </footer>
