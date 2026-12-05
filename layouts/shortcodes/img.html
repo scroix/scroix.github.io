@@ -1,0 +1,8 @@
+{{- partial "img.html" (dict
+	"src" (.Get "src")
+	"alt" (.Get "alt" | default "")
+	"sizes" (.Get "sizes" | default "(max-width: 860px) 360px, 360px")
+	"loading" (.Get "loading" | default "eager")
+	"fetchpriority" (.Get "fetchpriority" | default "")
+	"class" (.Get "class" | default "")
+) -}}

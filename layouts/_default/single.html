@@ -1,9 +1,9 @@
 {{ define "main" }}
 <article class="shell standard-page">
 	<header class="page-head">
-		{{- with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
-		<h1>{{ .Title }}</h1>
-		{{- with .Params.lede }}<p class="page-intro prose-narrow">{{ . }}</p>{{ end }}
+		{{- with .Params.eyebrow }}<p class="eyebrow hero-in" style="--hero-i: 0;">{{ . }}</p>{{ end }}
+		<h1 class="hero-in" style="--hero-i: 1;">{{ .Title }}</h1>
+		{{- with .Params.lede }}<p class="page-intro prose-narrow hero-in" style="--hero-i: 2;">{{ . }}</p>{{ end }}
 	</header>
 	<div class="content {{ if .Params.wide }}page-wide{{ else }}prose-page{{ end }}">
 		{{ .Content }}

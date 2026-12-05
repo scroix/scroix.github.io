@@ -1,0 +1,45 @@
+{{- /* Responsive WebP <picture> partial backed by Hugo Extended assets/media/.
+       Falls back cleanly to static/ for GIFs, SVGs, or missing assets.
+       Expects a dict: src, alt, sizes (opt), loading (opt), fetchpriority (opt),
+       class (opt), lightbox (opt bool), caption (opt), vt (opt view-transition-name). */ -}}
+{{- $src := .src -}}
+{{- $alt := .alt | default "" -}}
+{{- $sizes := .sizes | default "(max-width: 700px) 94vw, 1024px" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $fetchpriority := .fetchpriority | default "" -}}
+{{- $class := .class | default "" -}}
+{{- $lightbox := .lightbox | default false -}}
+{{- $caption := .caption | default $alt -}}
+{{- $vt := .vt | default "" -}}
+
+{{- $key := strings.TrimPrefix "/" $src -}}
+{{- $res := resources.Get $key -}}
+{{- if and $res (in (slice "jpeg" "png") $res.MediaType.SubType) -}}
+	{{- $q := cond (eq $res.MediaType.SubType "png") 90 84 -}}
+	{{- $widths := slice 480 800 1200 1600 -}}
+	{{- $srcset := slice -}}
+	{{- $maxW := $res.Width -}}
+	{{- range $widths -}}
+		{{- if le . $maxW -}}
+			{{- $wImg := $res.Resize (printf "%dx webp q%d" . $q) -}}
+			{{- $srcset = $srcset | append (printf "%s %dw" $wImg.RelPermalink $wImg.Width) -}}
+		{{- end -}}
+	{{- end -}}
+	{{- if not (in $widths $maxW) -}}
+		{{- if lt $maxW 1600 -}}
+			{{- $wOrig := $res.Resize (printf "%dx webp q%d" $maxW $q) -}}
+			{{- $srcset = $srcset | append (printf "%s %dw" $wOrig.RelPermalink $wOrig.Width) -}}
+		{{- end -}}
+	{{- end -}}
+	{{- $fallback := $res -}}
+	{{- if gt $maxW 1200 -}}
+		{{- $fallback = $res.Resize (printf "1200x q%d" $q) -}}
+	{{- end -}}
+	{{- $full := $res.Resize (printf "%dx webp q%d" (cond (gt $maxW 1600) 1600 $maxW) $q) -}}
+<picture{{ with $vt }} style="view-transition-name: {{ . }};"{{ end }}>
+	<source type="image/webp" srcset="{{ delimit $srcset ", " }}" sizes="{{ $sizes }}">
+	<img src="{{ $fallback.RelPermalink }}" width="{{ $res.Width }}" height="{{ $res.Height }}" alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}{{ with $class }} class="{{ . }}"{{ end }}{{ if $lightbox }} data-lightbox data-full="{{ $full.RelPermalink }}" data-full-w="{{ $full.Width }}" data-full-h="{{ $full.Height }}" data-caption="{{ $caption }}"{{ end }}>
+</picture>
+{{- else -}}
+<img src="{{ $src }}" {{ partial "dims.html" $src | safeHTMLAttr }} alt="{{ $alt }}" loading="{{ $loading }}" decoding="async"{{ with $fetchpriority }} fetchpriority="{{ . }}"{{ end }}{{ with $class }} class="{{ . }}"{{ end }}{{ with $vt }} style="view-transition-name: {{ . }};"{{ end }}{{ if $lightbox }} data-lightbox data-full="{{ $src }}" data-caption="{{ $caption }}"{{ end }}>
+{{- end -}}

@@ -1,9 +1,9 @@
 {{ define "main" }}
 <article class="case-study">
 	<header class="shell case-head">
-		<p class="breadcrumb"><a href="/projects/">Projects</a> <span>/</span> <span>{{ .Params.org }}</span></p>
-		<h1>{{ .Title }}</h1>
-		<p class="case-lede">{{ .Params.summary }}</p>
+		<p class="breadcrumb hero-in" style="--hero-i: 0;"><a href="/projects/">Projects</a> <span>/</span> <span>{{ .Params.org }}</span></p>
+		<h1 class="hero-in" style="--hero-i: 1;">{{ .Title }}</h1>
+		<p class="case-lede hero-in" style="--hero-i: 2;">{{ .Params.summary }}</p>
 
 		<dl class="spec-grid">
 			<div>

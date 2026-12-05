@@ -28,7 +28,7 @@ wide: true
 <aside class="about-aside">
 	<figure class="media-block about-portrait">
 		<div class="portrait-stage" data-ascii-reveal>
-			<img src="/media/about/julien-commissioning.jpg" alt="Julien de Sainte-Croix commissioning Decoded at the National Museum of Australia">
+			{{< img src="/media/about/julien-commissioning.jpg" alt="Julien de Sainte-Croix commissioning Decoded at the National Museum of Australia" sizes="(max-width: 860px) 360px, 360px" loading="eager" fetchpriority="high" >}}
 		</div>
 		<figcaption>Commissioning <em>Decoded</em> at the National Museum of Australia (2022).</figcaption>
 	</figure>

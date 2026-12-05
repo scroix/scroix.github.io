@@ -4,9 +4,9 @@
 {{- $allCount := len (where .Site.RegularPages "Section" "projects") -}}
 
 <section class="shell home-hero">
-	<p class="eyebrow">Julien de Sainte-Croix / Creative Technologist</p>
-	<h1 class="hero-statement">Designing, building, and running technology for museums, installations, and the built environment.</h1>
-	<div class="hero-lead prose-narrow">
+	<p class="eyebrow hero-in" style="--hero-i: 0;">Julien de Sainte-Croix / Creative Technologist</p>
+	<h1 class="hero-statement hero-in" style="--hero-i: 1;">Designing, building, and running technology for museums, installations, and the built environment.</h1>
+	<div class="hero-lead prose-narrow hero-in" style="--hero-i: 2;">
 		{{ .Content }}
 	</div>
 </section>
@@ -19,12 +19,20 @@
 
 	<div class="project-grid project-grid--featured">
 		{{- range $idx, $p := $featured }}
-		<article class="project-card{{ if eq (mod $idx 2) 1 }} project-card--offset{{ end }}" data-reveal>
+		<article class="project-card{{ if eq (mod $idx 2) 1 }} project-card--offset{{ end }}" data-reveal style="--reveal-delay: {{ mul (mod $idx 2) 65 }}ms;">
 			<a class="project-card-link" href="{{ $p.RelPermalink }}">
-				<div class="card-media{{ with $p.Params.hero_loop }} has-loop{{ end }}">
-					<img src="{{ $p.Params.hero_image }}" {{ partial "dims.html" $p.Params.hero_image | safeHTMLAttr }} alt="{{ $p.Params.hero_alt | default $p.Title }}" loading="{{ if lt $idx 2 }}eager{{ else }}lazy{{ end }}" decoding="async">
+				<div class="card-media{{ with $p.Params.hero_loop }} has-loop{{ end }}" style="view-transition-name: proj-{{ $p.File.ContentBaseName }};">
+					{{- partial "img.html" (dict
+						"src" $p.Params.hero_image
+						"alt" ($p.Params.hero_alt | default $p.Title)
+						"sizes" "(max-width: 700px) 94vw, (max-width: 1120px) 46vw, 500px"
+						"loading" (cond (lt $idx 2) "eager" "lazy")
+						"fetchpriority" (cond (eq $idx 0) "high" "")
+					) -}}
 					{{- with $p.Params.hero_loop }}
 					<video class="card-loop" muted loop playsinline preload="none" data-src="{{ . }}" aria-hidden="true"></video>
+					<span class="card-loop-dot" aria-hidden="true"></span>
+					<span class="card-loop-progress" aria-hidden="true"></span>
 					{{- end }}
 				</div>
 				<div class="card-meta">

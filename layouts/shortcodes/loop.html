@@ -1,6 +1,21 @@
-<figure class="media-block media-block--video{{ with .Get "wide" }} media-block--wide{{ end }}">
-	<div class="video-frame">
-		<video class="inline-loop" autoplay muted loop playsinline preload="metadata"{{ with .Get "width" }} width="{{ . }}"{{ end }}{{ with .Get "height" }} height="{{ . }}"{{ end }}{{ with .Get "poster" }} poster="{{ . }}"{{ end }}>
+{{- $isLead := false -}}
+{{- $vt := "" -}}
+{{- if and (eq .Page.Section "projects") (not (.Page.Store.Get "vt_lead")) -}}
+	{{- .Page.Store.Set "vt_lead" true -}}
+	{{- $isLead = true -}}
+	{{- $vt = printf "proj-%s" .Page.File.ContentBaseName -}}
+{{- end -}}
+{{- $poster := .Get "poster" -}}
+{{- if $poster -}}
+	{{- $pRes := resources.Get (strings.TrimPrefix "/" $poster) -}}
+	{{- if and $pRes (in (slice "jpeg" "png") $pRes.MediaType.SubType) -}}
+		{{- $pW := cond (gt $pRes.Width 1280) 1280 $pRes.Width -}}
+		{{- $poster = ($pRes.Resize (printf "%dx webp q82" $pW)).RelPermalink -}}
+	{{- end -}}
+{{- end -}}
+<figure class="media-block media-block--video{{ with .Get "wide" }} media-block--wide{{ end }}"{{ if $isLead }} data-lead{{ end }}>
+	<div class="video-frame"{{ with $vt }} style="view-transition-name: {{ . }};"{{ end }}>
+		<video class="inline-loop" autoplay muted loop playsinline preload="metadata"{{ with .Get "width" }} width="{{ . }}"{{ end }}{{ with .Get "height" }} height="{{ . }}"{{ end }}{{ with $poster }} poster="{{ . }}"{{ end }}>
 			<source src="{{ .Get "src" }}" type="video/mp4">
 		</video>
 		<button class="loop-toggle" type="button" aria-label="Pause video loop" aria-pressed="false">pause</button>

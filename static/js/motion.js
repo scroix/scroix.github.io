@@ -1,5 +1,5 @@
 /* motion.js: living cat, scroll reveals, homepage ascii field,
-   card loop crossfades, and inline loop controls.
+   card loop crossfades, inline loop controls, and plate lightbox.
    Animates transform and opacity only; honours prefers-reduced-motion. */
 (() => {
 'use strict';
@@ -241,7 +241,7 @@ function initCat() {
       sctx.clearRect(0, 0, W, H);
       sctx.save();
       sctx.scale(2, 2);
-      sctx.fillStyle = '#111111';
+      sctx.fillStyle = '#161816';
       sctx.fill(catPath);
       sctx.restore();
     }
@@ -256,7 +256,7 @@ function initCat() {
       const flipHash = Math.sin(t.col * 41.3 + t.row * 19.7 + slowTick * 0.73) * 43758.5453;
       const flipFrac = flipHash - Math.floor(flipHash);
       const bit = t.baseBit !== (flipFrac > 0.86) ? '1' : '0';
-      xctx.fillStyle = (isHot && flipFrac > 0.78) ? '#d21c1c' : '#111111';
+      xctx.fillStyle = (isHot && flipFrac > 0.78) ? '#d21c1c' : '#161816';
       xctx.fillText(bit, t.gx, t.gy);
     }
 
@@ -309,7 +309,7 @@ function initReveals() {
   if (REDUCED || !('IntersectionObserver' in window)) return;
   const targets = [
     ...document.querySelectorAll('[data-reveal]'),
-    ...document.querySelectorAll('.content > figure, .content > .media-pair')
+    ...document.querySelectorAll('.content > figure:not([data-lead]), .content > .media-pair')
   ];
   const unique = [...new Set(targets)];
   const below = unique.filter(el => el.getBoundingClientRect().top > innerHeight * 0.96);
@@ -499,7 +499,7 @@ function initField() {
         if (idx === 0) continue;
         ctx.fillStyle = v > 0.78
           ? `rgba(210, 28, 28, ${(0.10 + v * 0.26) * VOL})`
-          : `rgba(17, 17, 17, ${(0.035 + v * 0.075) * VOL})`;
+          : `rgba(22, 24, 22, ${(0.035 + v * 0.075) * VOL})`;
         ctx.fillText(CHARS[idx], x, y);
       }
     }
@@ -540,19 +540,63 @@ function initCardLoops() {
   const mediaEls = document.querySelectorAll('.card-media.has-loop');
   if (!mediaEls.length) return;
 
+  const state = new WeakMap();
+  function getState(box) {
+    let s = state.get(box);
+    if (!s) {
+      s = { want: false, raf: 0, bar: box.querySelector('.card-loop-progress') };
+      state.set(box, s);
+    }
+    return s;
+  }
+
+  function tickProgress(box, vid, s) {
+    s.raf = 0;
+    if (!s.want || vid.paused || document.hidden) return;
+    if (s.bar && vid.duration > 0) {
+      const p = clamp(vid.currentTime / vid.duration, 0, 1);
+      s.bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    }
+    s.raf = requestAnimationFrame(() => tickProgress(box, vid, s));
+  }
+
+  function revealWhenReady(box, vid, s) {
+    if (!s.want || vid.paused) return;
+    const show = () => {
+      if (!s.want || vid.paused) return;
+      box.classList.add('is-playing');
+      if (!s.raf && s.bar) s.raf = requestAnimationFrame(() => tickProgress(box, vid, s));
+    };
+    if (typeof vid.requestVideoFrameCallback === 'function') {
+      vid.requestVideoFrameCallback(show);
+    } else if (vid.readyState >= 2) {
+      show();
+    } else {
+      vid.addEventListener('loadeddata', show, { once: true });
+    }
+  }
+
   function loadAndPlay(box, vid) {
+    const s = getState(box);
+    s.want = true;
     if (!vid.src && vid.dataset.src) {
       vid.src = vid.dataset.src;
     }
     const p = vid.play();
     if (p && typeof p.then === 'function') {
-      p.then(() => box.classList.add('is-playing')).catch(() => {});
+      p.then(() => revealWhenReady(box, vid, s)).catch(() => {});
     } else {
-      box.classList.add('is-playing');
+      revealWhenReady(box, vid, s);
     }
   }
 
   function stopAndHide(box, vid) {
+    const s = getState(box);
+    s.want = false;
+    if (s.raf) {
+      cancelAnimationFrame(s.raf);
+      s.raf = 0;
+    }
     box.classList.remove('is-playing');
     vid.pause();
   }
@@ -610,10 +654,99 @@ function initMediaControls() {
   });
 }
 
+/* ---- 6. Case-study plate lightbox ----------------------------------- */
+function initLightbox() {
+  const dlg = document.querySelector('dialog.plate-viewer');
+  const imgs = [...document.querySelectorAll('img[data-lightbox]')];
+  if (!dlg || !imgs.length || typeof dlg.showModal !== 'function') return;
+
+  const pvImg = dlg.querySelector('.pv-img');
+  const pvCap = dlg.querySelector('.pv-caption');
+  const pvCount = dlg.querySelector('.pv-count');
+  const btnPrev = dlg.querySelector('.pv-prev');
+  const btnNext = dlg.querySelector('.pv-next');
+  const btnClose = dlg.querySelector('.pv-close');
+
+  const pad = n => String(n).padStart(2, '0');
+  let idx = 0;
+  let opener = null;
+  let closeTimer = 0;
+
+  function render(i) {
+    idx = (i + imgs.length) % imgs.length;
+    const el = imgs[idx];
+    pvImg.src = el.dataset.full || el.currentSrc || el.src;
+    pvImg.alt = el.alt || '';
+    const cap = el.dataset.caption || el.alt || '';
+    pvCap.textContent = cap;
+    pvCap.hidden = !cap;
+    const multi = imgs.length > 1;
+    pvCount.textContent = multi ? `${pad(idx + 1)} / ${pad(imgs.length)}` : '';
+    btnPrev.hidden = !multi;
+    btnNext.hidden = !multi;
+  }
+
+  function open(i, trigger) {
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = 0; }
+    opener = trigger || document.activeElement;
+    render(i);
+    if (!dlg.open) dlg.showModal();
+    requestAnimationFrame(() => dlg.classList.add('is-open'));
+    btnClose.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (!dlg.open) return;
+    dlg.classList.remove('is-open');
+    const finish = () => {
+      closeTimer = 0;
+      if (dlg.open) dlg.close();
+      if (opener && typeof opener.focus === 'function') opener.focus({ preventScroll: true });
+    };
+    if (REDUCED) finish();
+    else closeTimer = setTimeout(finish, 160);
+  }
+
+  imgs.forEach((img, i) => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', `Inspect image${img.alt ? ': ' + img.alt : ''}`);
+    img.addEventListener('click', () => open(i, img));
+    img.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        open(i, img);
+      }
+    });
+  });
+
+  btnPrev.addEventListener('click', () => render(idx - 1));
+  btnNext.addEventListener('click', () => render(idx + 1));
+  btnClose.addEventListener('click', close);
+
+  dlg.addEventListener('cancel', e => {
+    e.preventDefault();
+    close();
+  });
+
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg || e.target.classList.contains('pv-shell') || e.target.classList.contains('pv-figure')) {
+      close();
+    }
+  });
+
+  dlg.addEventListener('keydown', e => {
+    if (imgs.length <= 1) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); render(idx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); render(idx + 1); }
+  });
+}
+
 initCat();
 initReveals();
 initField();
 initCardLoops();
 initMediaControls();
+initLightbox();
 
 })();

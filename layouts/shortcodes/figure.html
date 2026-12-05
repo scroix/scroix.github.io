@@ -1,5 +1,24 @@
-<figure class="media-block{{ with .Get "wide" }} media-block--wide{{ end }}{{ with .Get "compact" }} media-block--compact{{ end }}{{ with .Get "framed" }} media-block--framed{{ end }}">
-	<img src="{{ .Get "src" }}" {{ partial "dims.html" (.Get "src") | safeHTMLAttr }} alt="{{ .Get "alt" | default (.Get "caption") }}" loading="lazy" decoding="async">
+{{- $isLead := false -}}
+{{- $vt := "" -}}
+{{- if and (eq .Page.Section "projects") (not (.Page.Store.Get "vt_lead")) -}}
+	{{- .Page.Store.Set "vt_lead" true -}}
+	{{- $isLead = true -}}
+	{{- $vt = printf "proj-%s" .Page.File.ContentBaseName -}}
+{{- end -}}
+{{- $compact := .Get "compact" -}}
+{{- $sizes := cond (ne $compact "") "(max-width: 700px) 94vw, 680px" "(max-width: 700px) 94vw, 1024px" -}}
+<figure class="media-block{{ with .Get "wide" }} media-block--wide{{ end }}{{ with $compact }} media-block--compact{{ end }}{{ with .Get "framed" }} media-block--framed{{ end }}"{{ if $isLead }} data-lead{{ end }}>
+	<div class="figure-frame"{{ with $vt }} style="view-transition-name: {{ . }};"{{ end }}>
+		{{- partial "img.html" (dict
+			"src" (.Get "src")
+			"alt" (.Get "alt" | default (.Get "caption"))
+			"caption" (.Get "caption")
+			"sizes" $sizes
+			"loading" (cond $isLead "eager" "lazy")
+			"fetchpriority" (cond $isLead "high" "")
+			"lightbox" true
+		) -}}
+	</div>
 	{{- with .Get "caption" }}
 	<figcaption>{{ . }}</figcaption>
 	{{- end }}
