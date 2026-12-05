@@ -1,7 +1,7 @@
 ---
 title: "Work"
 eyebrow: "Timeline / 2012 - present"
-lede: "Over a decade of designing, building, and running technology for museums, live installations, and adaptive buildings, starting from broadcast TV and live music."
+description: "Work history across Art Processors, REELIZE.STUDIO, HAL Systems, Museums Victoria, RMIT, and broadcast television."
 wide: true
 ---
 
@@ -12,8 +12,8 @@ wide: true
 	<div class="timeline-body">
 		<h3>Art Processors</h3>
 		<p class="timeline-role">Lead Creative Technologist from Oct 2021 (Creative Technologist from Nov 2020)</p>
-		<p>Manage a technical team of four and run AP Lab, the studio's internal prototyping lab. Technical lead for Mona's $100M library wing, <a href="/projects/phrontisterion/">Phrontisterion</a> (2023 - 2026), where I co-led the computer vision pipeline scaling shelf-camera book ID to 25,000 books and still lead support.</p>
-		<p>Previously led technical delivery across <a href="/projects/maestro/">Maestro</a> (Museum of Sydney, 2023), <a href="/projects/pentridge/">Pentridge Prison Tours</a> (2023 Good Design Best in Class and VPDA Winner), <a href="/projects/great-southern-land/">Great Southern Land</a> (NMA, 2022), <a href="/projects/decoded/">Decoded</a> (NMA and ASD, 2023 MUSE Winner), and the <a href="/projects/ashof/">Australian Stockman's Hall of Fame</a> (Longreach, 2021).</p>
+		<p>Manage a technical team of four and run AP Lab, the studio's prototyping lab. Technical lead on Mona's $100M library wing, <a href="/projects/phrontisterion/">Phrontisterion</a> (2023 - 2026), where I co-led the computer vision pipeline scaling shelf-camera book identification to 25,000 books and continue to lead support.</p>
+		<p>Earlier projects at Art Processors include <a href="/projects/maestro/">Maestro</a> (Museum of Sydney, 2023), <a href="/projects/pentridge/">Pentridge Prison Tours</a> (2023 Good Design Best in Class and VPDA Winner), <a href="/projects/great-southern-land/">Great Southern Land</a> (NMA, 2022), <a href="/projects/decoded/">Decoded</a> (NMA and ASD, 2023 MUSE Winner), and the <a href="/projects/ashof/">Australian Stockman's Hall of Fame</a> (Longreach, 2021).</p>
 	</div>
 </div>
 
@@ -31,7 +31,7 @@ wide: true
 	<div class="timeline-body">
 		<h3>HAL Systems</h3>
 		<p class="timeline-role">Lead Software Engineer</p>
-		<p>Architected the original weather-predictive adaptive climate control platform for Robin Boyd's 1960s <a href="/projects/hal/">Featherston House</a> in Ivanhoe, linking 12+ live sensors, Advantech Modbus I/O, Raspberry Pi controllers, 37 Nodel nodes, and InfluxDB/Grafana telemetry. Returned in late 2026 with founder Julian Featherston to maintain and extend the live Ivanhoe system.</p>
+		<p>Built the original weather-predictive climate control platform for Robin Boyd's 1960s <a href="/projects/hal/">Featherston House</a> in Ivanhoe, connecting 12+ sensors, Advantech Modbus I/O, Raspberry Pi controllers, 37 Nodel nodes, and InfluxDB/Grafana telemetry. Returned in late 2026 with founder Julian Featherston to maintain and extend the Ivanhoe system.</p>
 	</div>
 </div>
 
@@ -40,7 +40,7 @@ wide: true
 	<div class="timeline-body">
 		<h3>Museums Victoria</h3>
 		<p class="timeline-role">Multimedia Engineer and Exhibition Technical Lead</p>
-		<p>Deferred my degree for 18 months to lead the rollout of open-source <a href="/projects/nodel/">Nodel</a> across 427 multimedia exhibits and ~2,000 networked AV devices at Melbourne Museum, Scienceworks, and the Immigration Museum. Built interactives and spatial audio across <a href="/projects/mini-mega-model-museum/">Mini Mega Model Museum</a> (2019), <a href="/projects/beyond-perception/">Beyond Perception</a> (81-channel Dante AoIP, 2018), and the <a href="/projects/pauline-gandel-childrens-gallery/">Pauline Gandel Children's Gallery</a> (2017).</p>
+		<p>Deferred my degree for 18 months to lead the rollout of open-source <a href="/projects/nodel/">Nodel</a> across 427 multimedia exhibits and ~2,000 networked AV devices at Melbourne Museum, Scienceworks, and the Immigration Museum. Built interactives and spatial audio for <a href="/projects/mini-mega-model-museum/">Mini Mega Model Museum</a> (2019), <a href="/projects/beyond-perception/">Beyond Perception</a> (81-channel Dante AoIP, 2018), and the <a href="/projects/pauline-gandel-childrens-gallery/">Pauline Gandel Children's Gallery</a> (2017).</p>
 	</div>
 </div>
 
@@ -49,7 +49,7 @@ wide: true
 	<div class="timeline-body">
 		<h3>RMIT University</h3>
 		<p class="timeline-role">Tutor, Guest Lecturer, and Program Advisory Committee</p>
-		<p>Co-designed and tutored RMIT's first Programming Internet of Things course and tutored Java Object-Oriented Programming in 2017 - 2018. Guest lectured on museum technology (2018) and served on the RMIT TAFE AV Program Advisory Committee (2016 - 2019).</p>
+		<p>Co-designed and tutored RMIT's first Programming Internet of Things course and tutored Java Object-Oriented Programming (2017 - 2018). Guest lectured on museum technology in 2018 and served on the RMIT TAFE AV Program Advisory Committee (2016 - 2019).</p>
 	</div>
 </div>
 
@@ -58,7 +58,7 @@ wide: true
 	<div class="timeline-body">
 		<h3>ABC, Seven Network, and 4Ward Productions</h3>
 		<p class="timeline-role">Broadcast Technical Crew and Live AV</p>
-		<p>Started out in broadcast television and live music before moving into software engineering: studio crew on ABC programs (<em>Studio 3</em>, <em>Shaun Micallef's Mad as Hell</em>, <em>Spicks and Specks</em>), Seven Network coverage of the <em>Australian Open</em>, and live audio/visual production for Piknic Electronik and Melbourne Music Week with 4Ward Productions.</p>
+		<p>Studio crew on ABC television (<em>Studio 3</em>, <em>Shaun Micallef's Mad as Hell</em>, <em>Spicks and Specks</em>), Seven Network coverage of the <em>Australian Open</em>, and live AV production for Piknic Electronik and Melbourne Music Week with 4Ward Productions.</p>
 	</div>
 </div>
 

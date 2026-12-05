@@ -1,7 +1,7 @@
 ---
 title: "Writing, Awards & Press"
 eyebrow: "Public record / 2013 - 2026"
-lede: "Published articles, international workshops, industry awards, and selected press covering projects I built or led."
+description: "Published articles, workshops, awards, and press."
 wide: true
 ---
 

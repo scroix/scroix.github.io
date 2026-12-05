@@ -4,7 +4,7 @@ org: "Museums Victoria / Scienceworks"
 location: "Melbourne"
 period: "2018"
 role: "Lead Technician"
-summary: "81-channel Dante AoIP spatial soundscape, live OSC modulation from gallery interactives, and Museums Victoria's Max/MSP soundscape standard."
+summary: "81-channel Dante spatial soundscape and reusable Max/MSP gallery audio standard at Scienceworks."
 featured: false
 weight: 11
 hero_image: "/media/museums-victoria/mv-bp-ripples-hero.jpg"
@@ -36,21 +36,17 @@ links:
 
 *Beyond Perception: Seeing the Unseen* is a permanent exhibition at Scienceworks aimed at teenagers and young adults, exploring invisible physical forces like sound waves, gravitational ripples, and turbulent fluids. I was lead technician on the exhibition through 2018, integrating its 81-channel Dante Audio-over-IP spatial soundscape alongside acoustic engineers from Arup and wiring the room's interactive exhibits directly into the audio engine.
 
-## Making the room react to visitors
+## Reactive gallery audio
 
-Instead of running a static background loop underneath noisy interactives, the gallery treats its 81 overhead and wall speakers as a single responsive acoustic field driven by `spatial_audio_server` over Dante. Individual exhibits push live OSC telemetry across the network so physical actions reshape what the room sounds like:
-
-- **Ripples in Spacetime:** depth cameras detect touch and pressure on stretched projection fabric, streaming OSC into Ableton Live to modulate LFOs, panning, and channel volume.
-- **Fluid Dynamics:** real-time fluid simulations send emitter levels over OSC into Live, routed through Dante so turbulent motion disperses dynamically across the ceiling array.
-- **Energetic Vibrations:** an openFrameworks shader-based projection mapping tool listens in the opposite direction, reading OSC volume levels back from the nearby soundscape to drive live geometry.
+The gallery runs its 81 overhead and wall speakers as a single acoustic field driven by `spatial_audio_server` over Dante, with exhibits streaming live OSC telemetry into the audio engine. In *Ripples in Spacetime*, depth cameras read touch and pressure on stretched projection fabric and send OSC into Ableton Live to modulate LFOs, panning, and channel volume. *Fluid Dynamics* streams emitter levels over OSC into Live so turbulent motion disperses across the ceiling array over Dante. *Energetic Vibrations* runs in the opposite direction: an openFrameworks shader reads OSC volume levels back from the nearby soundscape to drive live projection geometry.
 
 {{< pair src1="/media/museums-victoria/mv-bp-fluid-dynamics.jpg" cap1="Fluid Dynamics projection modulating live spatial audio channels over OSC and Dante." src2="/media/museums-victoria/mv-bp-waves-ben-healley.jpg" cap2="Visitors exploring interactive wave visualisations in Beyond Perception. Photo: Ben Healley." >}}
 
-We also built a four-station trigger-synchronised video experience inside the exhibition with automatic Max for Live vocal ducking so spoken narration stays clear whenever neighbouring stations fire.
+We also built a four-station trigger-synchronised video experience inside the exhibition with automatic Max for Live vocal ducking so spoken narration stayed legible whenever neighbouring stations fired.
 
 ## Standardising gallery audio on Max/MSP
 
-Running an 81-channel spatial room surfaced a recurring museum problem: custom C++ audio code is fast, but sound designers cannot tweak a mix on the gallery floor without pulling a programmer off another project.
+Custom C++ audio code is fast, but sound designers could not adjust a mix on the gallery floor without pulling a programmer off another project.
 
 {{< pair src1="/media/museums-victoria/mv-bp-max-patch.jpg" cap1="Templated Max/MSP gallery soundscape patch wired directly to Nodel start/stop and metering over UDP." src2="/media/museums-victoria/mv-max-soundscape.gif" cap2="Live preset switching inside the reusable Max/MSP gallery audio template." framed2="true" >}}
 

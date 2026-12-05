@@ -4,7 +4,7 @@ org: "Museums Victoria & Open Source"
 location: "Melbourne & Worldwide"
 period: "2016 - present"
 role: "Core Maintainer"
-summary: "Open-source distributed museum control system rolled out across 427 exhibits at Museums Victoria and used by institutions reaching 10M+ visitors a year."
+summary: "Open-source distributed control system rolled out across 427 exhibits at Museums Victoria and used by museums reaching 10M+ visitors a year."
 featured: true
 weight: 3
 hero_image: "/media/nodel/nodel-exhibit-node-ui.jpg"
@@ -37,14 +37,14 @@ When I joined Museums Victoria in 2016, I deferred my Software Engineering degre
 
 ## 427 exhibits and 2,000 devices
 
-Rolling a control system into live museums means working around opening hours, legacy hardware from the early 2000s, and exhibits that cannot go dark during school holidays. Over that rollout we brought 427 multimedia exhibits and roughly 2,000 networked AV devices across more than 50 galleries under Nodel.
+We deployed across operating galleries around opening hours, legacy hardware from the early 2000s, and exhibits that had to stay running through school holidays. The rollout brought 427 multimedia exhibits and roughly 2,000 networked AV devices across more than 50 galleries onto Nodel.
 
 {{< pair src1="/media/nodel/nodel-signal-propagation.jpg" cap1="Distributed signal propagation between a gallery schedule node and downstream exhibit devices." src2="/media/nodel/nodel-node-overview.jpg" cap2="Node console showing live actions, events, parameters, and status bindings." >}}
 
-Alongside commissioning, I wrote reusable Python recipes that still ship in `nodel-recipes` (including a VLC player wrapper, a Windows 10 host controller, an OSC bridge, and the standard exhibit template), authored public documentation, and ran hands-on training for venue technicians so the team could maintain the fleet without calling a specialist contractor every time a lamp failed.
+Alongside commissioning, I wrote reusable Python recipes in `nodel-recipes` (including a VLC player wrapper, a Windows 10 host controller, an OSC bridge, and the standard exhibit template), authored public documentation, and trained venue technicians so the team could maintain the fleet without calling an external contractor when hardware failed.
 
-## Global adoption and ongoing work
+## Adoption and ongoing work
 
-In 2017 I co-facilitated the *Hands on with Nodel* workshop at Museums and the Web in Cleveland, Ohio, which led directly to consultancy work helping US institutions adopt the platform. Today Nodel runs galleries for institutions reaching over 10 million visitors a year worldwide, including Te Papa, Science World Vancouver, the Children's Museum of Indianapolis, ACMI, WA Museum, Arts Centre Melbourne, and Auckland War Memorial Museum.
+In 2017 I co-facilitated the *Hands on with Nodel* workshop at Museums and the Web in Cleveland, Ohio, which led to consultancy work helping US institutions adopt the platform. Nodel now runs galleries for institutions reaching over 10 million visitors a year worldwide, including Te Papa, Science World Vancouver, the Children's Museum of Indianapolis, ACMI, WA Museum, Arts Centre Melbourne, and Auckland War Memorial Museum.
 
-I still use Nodel in production at Art Processors (including [Pentridge Prison Tours](/projects/pentridge/) and the [Australian Stockman's Hall of Fame](/projects/ashof/)) and maintain side modernisation projects around it: a refreshed web UI (`nodel-webui-v2`), GraalVM experiments, `homebrew-nodel`, and `nodel-skills` for inspecting live hosts from coding agents.
+I still use Nodel in production at Art Processors (including [Pentridge Prison Tours](/projects/pentridge/) and the [Australian Stockman's Hall of Fame](/projects/ashof/)) and maintain tooling around it: a refreshed web UI (`nodel-webui-v2`), GraalVM experiments, `homebrew-nodel`, and `nodel-skills` for inspecting live hosts from coding agents.

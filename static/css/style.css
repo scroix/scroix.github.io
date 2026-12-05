@@ -1156,22 +1156,14 @@ code {
 	}
 }
 
-.qa-block {
-	padding: 1.5rem 0;
-	border-top: 1px solid var(--rule);
+.about-copy {
 	max-width: var(--prose-max);
+	border-top: 1px solid var(--rule);
+	padding-top: 1.5rem;
+	font-size: 1.03125rem;
 }
 
-.qa-block h2 {
-	margin-top: 0;
-	padding-top: 0;
-	border-top: 0;
-	font-size: 1.0625rem;
-	font-weight: 600;
-	margin-bottom: 0.6rem;
-}
-
-.qa-block p:last-child {
+.about-copy p:last-child {
 	margin-bottom: 0;
 }
 

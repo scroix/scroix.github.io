@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- $pages := sort .RegularPages "Weight" -}}
 <section class="shell page-head">
-	<p class="eyebrow hero-in" style="--hero-i: 0;">Archive / {{ len $pages }} entries</p>
+	<p class="eyebrow hero-in" style="--hero-i: 0;">Archive / {{ len $pages }}</p>
 	<h1 class="hero-in" style="--hero-i: 1;">{{ .Title }}</h1>
 	{{- with .Content }}
 	<div class="page-intro prose-narrow hero-in" style="--hero-i: 2;">{{ . }}</div>
@@ -32,10 +32,6 @@
 					<span class="card-period">{{ $p.Params.period }}</span>
 				</div>
 				<h2 class="card-title">{{ $p.Title }}</h2>
-				<p class="card-summary">{{ $p.Params.summary }}</p>
-				{{- with $p.Params.award_short }}
-				<p class="card-award">{{ . }}</p>
-				{{- end }}
 			</a>
 		</article>
 		{{- end }}

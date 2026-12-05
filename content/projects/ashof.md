@@ -4,7 +4,7 @@ org: "Australian Stockman's Hall of Fame"
 location: "Longreach, Queensland"
 period: "2020 - 2021"
 role: "Systems Integrator"
-summary: "Nodel show control, Kinect Welcome Wall digital kelpies, and remote-region systems integration for a $15M outback museum redevelopment."
+summary: "Show control, Kinect tracking on the Welcome Wall, and remote systems integration for the museum's $15M redevelopment in Longreach."
 featured: false
 weight: 9
 hero_image: "/media/ashof/ashof-welcome-wall-hero.jpg"
@@ -25,11 +25,11 @@ links:
 
 {{< loop src="/media/ashof/ashof-kelpie-follow-loop.mp4" width="734" height="410" poster="/media/ashof/ashof-welcome-wall-hero.jpg" caption="Kinect depth tracking on the Welcome Wall: animated kelpies spot a visitor and trot alongside them down the hall." >}}
 
-The $15M redevelopment of the Australian Stockman's Hall of Fame in Longreach, central-west Queensland, was the project that first brought me to Art Processors as a contractor before I joined full time. I stepped into systems integration, architected the site's Nodel show-control fleet, built the Kinect tracking for the *Welcome Wall*, and led post-opening technical support.
+The $15M redevelopment of the Australian Stockman's Hall of Fame in Longreach, central-west Queensland, was the project that first brought me to Art Processors as a contractor before I joined full time. I worked on systems integration, built the site's Nodel show-control fleet, implemented the Kinect tracking for the *Welcome Wall*, and led post-opening technical support.
 
-## Building for a museum 1,200km from Brisbane
+## Operating 1,200km from Brisbane
 
-When a museum sits in outback Queensland, you design differently. You cannot pop over in an Uber to swap a flaky dongle or restart a hung PC. Every rack, media player, projector, and audio zone needed deterministic daily startup/shutdown sequences, clear health reporting, and remote recovery through Nodel so local staff could run the building from a single interface and our Melbourne team could diagnose faults remotely.
+Because Longreach sits 1,200km from Brisbane, on-site callouts were not practical. Every rack, media player, projector, and audio zone ran deterministic daily startup and shutdown sequences with health reporting and remote recovery through Nodel, so local staff operated the museum from one interface and our Melbourne team could diagnose faults remotely.
 
 {{< figure src="/media/ashof/ashof-welcome-wall-hero.jpg" caption="The Welcome Wall in Longreach. Photo: Steve Back / Art Processors." >}}
 

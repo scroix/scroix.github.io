@@ -4,7 +4,7 @@ org: "Museums Victoria"
 location: "Melbourne Museum"
 period: "2019"
 role: "Technical Lead"
-summary: "Exhibition technical lead for Melbourne Museum's scale-and-miniatures gallery, including the Giant Eye microscope projection and 12-button Modbus Security Desk."
+summary: "Exhibition AV integration and custom hardware interactives for Melbourne Museum's 2019 scale-and-miniatures gallery."
 featured: false
 weight: 10
 hero_image: "/media/museums-victoria/mv-mm-giant-eye-hero.jpg"
@@ -29,11 +29,11 @@ links:
 
 ## Giant Eye
 
-The idea was simple and slightly unsettling: let a visitor lean into an antique microscope and immediately see their own eye projected at wall scale behind them. Inside the microscope housing, I mounted a miniature 1/1.2" Basler `acA1920-40uc` USB3 industrial camera surrounded by a NeoPixel LED ring for clean iris illumination.
+When a visitor leans into an antique microscope, their magnified eye projects live at wall scale behind them. Inside the microscope housing, I mounted a miniature 1/1.2" Basler `acA1920-40uc` USB3 industrial camera surrounded by a NeoPixel LED ring for iris illumination.
 
 {{< pair src1="/media/museums-victoria/mv-mm-giant-eye-eyepiece.jpg" cap1="Inside the custom microscope eyepiece: Basler USB3 optics ringed by NeoPixel illumination." src2="/media/museums-victoria/mv-mm-giant-eye-iso.png" cap2="Isometric signal flow: SICK distance sensor, Arduino, WebSockets, OBS-Studio on an Intel NUC, and overhead Epson projector." framed2="true" >}}
 
-A roof-mounted SICK mid-range infrared distance sensor wired to an Arduino detected when someone leaned over the eyepiece and fired scene transitions over WebSockets into `OBS-Studio` on an Intel NUC. Rather than running a brittle custom video app, using OBS as the live compositor meant staff could recalibrate crop, gain, and exposure on the floor in minutes.
+A roof-mounted SICK mid-range infrared distance sensor wired to an Arduino detected when someone leaned over the eyepiece and fired scene transitions over WebSockets into `OBS-Studio` on an Intel NUC. Using OBS as the live compositor let staff recalibrate crop, gain, and exposure on the floor in minutes.
 
 ## Security Desk
 
