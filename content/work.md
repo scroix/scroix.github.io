@@ -12,7 +12,7 @@ wide: true
 	<div class="timeline-body">
 		<h3>Art Processors</h3>
 		<p class="timeline-role">Lead Creative Technologist from Oct 2021 (Creative Technologist from Nov 2020)</p>
-		<p>Manage a technical team of four and run AP Lab, the studio's prototyping lab. Technical lead on Mona's $100M library wing, <a href="/projects/phrontisterion/">Phrontisterion</a> (2023 - 2026), where I co-led the computer vision pipeline scaling shelf-camera book identification to 25,000 books and continue to lead support.</p>
+		<p>Run AP Lab, the studio's prototyping lab. Technical lead on Mona's $100M library wing, <a href="/projects/phrontisterion/">Phrontisterion</a> (2023 - 2026), where I co-led the computer vision pipeline scaling shelf-camera book identification to 25,000 books and continue to lead support.</p>
 		<p>Earlier projects at Art Processors include <a href="/projects/maestro/">Maestro</a> (Museum of Sydney, 2023), <a href="/projects/pentridge/">Pentridge Prison Tours</a> (2023 Good Design Best in Class and VPDA Winner), <a href="/projects/great-southern-land/">Great Southern Land</a> (NMA, 2022), <a href="/projects/decoded/">Decoded</a> (NMA and ASD, 2023 MUSE Winner), and the <a href="/projects/ashof/">Australian Stockman's Hall of Fame</a> (Longreach, 2021).</p>
 	</div>
 </div>

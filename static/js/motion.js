@@ -341,114 +341,6 @@ function initField() {
     ctx.textAlign = 'center';
   }
 
-  /* Optional colour-reveal stages (e.g. About portrait): wherever the ASCII
-     metaball field washes over the element, reveal the underlying colour. */
-  const reveals = [...document.querySelectorAll('[data-ascii-reveal]')].map(stage => {
-    const img = stage.querySelector('img');
-    if (!img) return null;
-    const overlay = document.createElement('canvas');
-    overlay.className = 'portrait-color';
-    overlay.setAttribute('aria-hidden', 'true');
-    stage.appendChild(overlay);
-    const mask = document.createElement('canvas');
-    mask.width = 48;
-    mask.height = 60;
-    const mctx = mask.getContext('2d');
-    return {
-      stage,
-      img,
-      overlay,
-      octx: overlay.getContext('2d'),
-      mask,
-      mctx,
-      mimg: mctx.createImageData(48, 60),
-    };
-  }).filter(Boolean);
-
-  function drawReveals(balls, fade) {
-    for (const r of reveals) {
-      const { stage, img, overlay, octx, mask, mctx, mimg } = r;
-      if (!img.complete || !img.naturalWidth) continue;
-      const rect = stage.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0 || rect.bottom < 0 || rect.top > innerHeight) continue;
-
-      const pw = Math.round(rect.width * dpr);
-      const ph = Math.round(rect.height * dpr);
-      if (overlay.width !== pw || overlay.height !== ph) {
-        overlay.width = pw;
-        overlay.height = ph;
-      }
-
-      const mw = mask.width, mh = mask.height;
-      const data = mimg.data;
-      let any = false;
-      for (let py = 0; py < mh; py++) {
-        const vy = rect.top + ((py + 0.5) / mh) * rect.height;
-        for (let px = 0; px < mw; px++) {
-          const vx = rect.left + ((px + 0.5) / mw) * rect.width;
-          let v = 0;
-          for (let i = 0; i < balls.length; i++) {
-            const b = balls[i];
-            const dx = vx - b[0], dy = vy - b[1];
-            v += b[3] / (dx * dx + dy * dy + b[4]);
-          }
-          v = clamp(v * 0.5 - 0.16, 0, 1);
-          const a = v > 0 ? Math.min(255, Math.round(Math.pow(clamp(v * 1.75, 0, 1), 0.75) * fade * 255)) : 0;
-          if (a > 0) any = true;
-          const idx = (py * mw + px) * 4;
-          data[idx] = 255;
-          data[idx + 1] = 255;
-          data[idx + 2] = 255;
-          data[idx + 3] = a;
-        }
-      }
-
-      octx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      octx.clearRect(0, 0, rect.width, rect.height);
-      if (!any) continue;
-
-      mctx.putImageData(mimg, 0, 0);
-      octx.imageSmoothingEnabled = true;
-      octx.globalCompositeOperation = 'source-over';
-      octx.drawImage(mask, 0, 0, rect.width, rect.height);
-      octx.globalCompositeOperation = 'source-in';
-
-      const iw = img.naturalWidth, ih = img.naturalHeight;
-      const scale = Math.max(rect.width / iw, rect.height / ih);
-      const dw = iw * scale, dh = ih * scale;
-      const ox = (rect.width - dw) * 0.52;
-      const oy = (rect.height - dh) * 0.24;
-      octx.drawImage(img, ox, oy, dw, dh);
-      octx.globalCompositeOperation = 'source-over';
-
-      /* Draw matching ASCII glyphs in front of the photo, locked to the
-         global CELL grid so characters cross the photo edge seamlessly. */
-      octx.font = FONT;
-      octx.textBaseline = 'middle';
-      octx.textAlign = 'center';
-      const startX = Math.floor((rect.left - CELL / 2) / CELL) * CELL + CELL / 2;
-      const startY = Math.floor((rect.top - CELL / 2) / CELL) * CELL + CELL / 2;
-      for (let vy = startY; vy <= rect.bottom + CELL; vy += CELL) {
-        const ly = vy - rect.top;
-        for (let vx = startX; vx <= rect.right + CELL; vx += CELL) {
-          let v = 0;
-          for (let i = 0; i < balls.length; i++) {
-            const b = balls[i];
-            const dx = vx - b[0], dy = vy - b[1];
-            v += b[3] / (dx * dx + dy * dy + b[4]);
-          }
-          v = clamp(v * 0.5 - 0.2, 0, 1);
-          const idx = Math.min(CHARS.length - 1, (v * CHARS.length) | 0);
-          if (idx === 0) continue;
-          octx.fillStyle = v > 0.78
-            ? `rgba(210, 28, 28, ${(0.28 + v * 0.42) * fade})`
-            : `rgba(255, 255, 255, ${(0.12 + v * 0.26) * fade})`;
-          octx.fillText(CHARS[idx], vx - rect.left, ly);
-        }
-      }
-    }
-  }
-
   let mouseWeight = 0;
   function makeBall(x, y, r) {
     const r2 = r * r;
@@ -503,8 +395,6 @@ function initField() {
         ctx.fillText(CHARS[idx], x, y);
       }
     }
-
-    if (reveals.length) drawReveals(balls, fade);
   }
 
   size();

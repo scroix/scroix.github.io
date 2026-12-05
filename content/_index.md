@@ -1,6 +1,8 @@
 ---
 title: "Julien de Sainte-Croix"
-description: "Creative technologist and software engineer in Melbourne working on museums, installations, and buildings."
+description: "Creative technologist and software engineer working on museums, installations, and buildings."
 ---
 
-Based in Melbourne. At [Art Processors](https://www.artprocessors.net/) I run the prototyping lab and led the technical build for Mona's library wing, [Phrontisterion](/projects/phrontisterion/). Before that I rolled out open-source [Nodel](/projects/nodel/) across 427 exhibits at Museums Victoria and built the control platform for [HAL Systems](/projects/hal/).
+At [Art Processors](https://www.artprocessors.net/) I run the prototyping lab and led the technical build for Mona's library wing, [Phrontisterion](/projects/phrontisterion/). Earlier I rolled out [Nodel](/projects/nodel/) across Museums Victoria and built the control platform for [HAL Systems](/projects/hal/).
+
+My work sits between software engineering, physical hardware, and exhibition design, from computer vision models and show control to conduit drawings and tuning projector warps on a gallery floor. Before museums, I worked in broadcast television at the ABC and live audio.
