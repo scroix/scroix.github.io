@@ -374,7 +374,6 @@ code {
 .content a,
 .prose-narrow a,
 .plain-list a,
-.more-link a,
 .section-action {
 	color: var(--ink);
 	text-decoration: underline;
@@ -387,7 +386,6 @@ code {
 .content a:hover,
 .prose-narrow a:hover,
 .plain-list a:hover,
-.more-link a:hover,
 .section-action:hover {
 	text-decoration-color: var(--accent);
 	color: var(--ink);
@@ -715,13 +713,6 @@ code {
 	font-size: 0.75rem;
 	color: var(--ink-subtle);
 	font-variant-numeric: tabular-nums;
-}
-
-.more-link {
-	margin-top: 1.15rem;
-	margin-bottom: 0;
-	font-family: var(--font-mono);
-	font-size: 0.8125rem;
 }
 
 /* ---- Page Heads & Standard Pages ---- */
